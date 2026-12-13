@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "studio-starter",
+  "title": "短视频工作室通用样例",
+  "contentFile": "content.json",
+  "directionFile": "direction.json",
+  "video": {"fps": 30, "width": 1080, "height": 1920},
+  "mvp": {"seconds": 15, "width": 540},
+  "music": {"preset": "baroque-bright", "bpm": 112, "meter": 4, "key": "D", "mode": "major"}
+}

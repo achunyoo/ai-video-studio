@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "originalComposition": true,
+  "engine": "studio-dls-pcm-v1",
+  "sampleBank": {
+    "name": "gm.dls",
+    "sha256": "3229b09b9d7d9f3f4793b0d9b34fe6abc75cfa4a2503c0c90f43ff651ba7f2c0",
+    "renderer": "PCM DLS sampler; simplified envelopes; no DLS articulation matrix"
+  },
+  "plan": {
+    "meter": 3,
+    "bpm": 126,
+    "mode": "major",
+    "instruments": [
+      "piano",
+      "pizzicato",
+      "cello",
+      "violin"
+    ],
+    "purpose": "Warm storytelling with a three-beat sway",
+    "preset": "chamber-waltz",
+    "key": "D",
+    "seed": 81557,
+    "sections": []
+  },
+  "bpm": 126,
+  "meter": 3,
+  "beatsPerBar": 3,
+  "beatSeconds": 0.47619047619047616,
+  "durationSeconds": 2.0,
+  "sampleRate": 48000,
+  "channels": 2,
+  "sampleFrames": 96000,
+  "peakDbfs": -1.939,
+  "rmsDbfs": -15.299,
+  "instruments": {
+    "piano": 0,
+    "pizzicato": 45,
+    "cello": 42,
+    "violin": 40
+  },
+  "noteEvents": 15,
+  "notes": [
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.85
+    },
+    {
+      "beat": 1.0,
+      "seconds": 0.47619,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 1.0,
+      "seconds": 0.47619,
+      "instrument": "pizzicato",
+      "midi": 57,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 2.0,
+      "seconds": 0.952381,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 2.0,
+      "seconds": 0.952381,
+      "instrument": "pizzicato",
+      "midi": 57,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "piano",
+      "midi": 62,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 0.5,
+      "seconds": 0.238095,
+      "instrument": "piano",
+      "midi": 66,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 1.5,
+      "seconds": 0.714286,
+      "instrument": "piano",
+      "midi": 69,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 2.0,
+      "seconds": 0.952381,
+      "instrument": "piano",
+      "midi": 62,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 3.0,
+      "seconds": 1.428571,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.85
+    },
+    {
+      "beat": 4.0,
+      "seconds": 1.904762,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 4.0,
+      "seconds": 1.904762,
+      "instrument": "pizzicato",
+      "midi": 57,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 3.0,
+      "seconds": 1.428571,
+      "instrument": "piano",
+      "midi": 66,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 3.5,
+      "seconds": 1.666667,
+      "instrument": "piano",
+      "midi": 69,
+      "durationBeats": 0.42
+    },
+    {
+      "beat": 3.0,
+      "seconds": 1.428571,
+      "instrument": "violin",
+      "midi": 69,
+      "durationBeats": 1.5
+    }
+  ],
+  "beatGridSeconds": [
+    0.0,
+    0.47619,
+    0.952381,
+    1.428571,
+    1.904762
+  ],
+  "warnings": [
+    "Sample-based chamber sketch, not a live orchestra or a music-generation model. Composition and arrangement are original; the DLS sample bank is locally supplied and not redistributed."
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "fps": 30,
+  "durationInFrames": 1800,
+  "totalSeconds": 60,
+  "beats": [
+    {
+      "id": "hook",
+      "startFrame": 0,
+      "durationInFrames": 90,
+      "speechSeconds": 2.616,
+      "narration": "俺的养老蜜，谁喝了？！",
+      "captions": [
+        {
+          "text": "俺的养老蜜",
+          "startFrame": 0,
+          "endFrame": 36
+        },
+        {
+          "text": "谁喝了？！",
+          "startFrame": 36,
+          "endFrame": 79
+        }
+      ]
+    },
+    {
+      "id": "accuse",
+      "startFrame": 90,
+      "durationInFrames": 120,
+      "speechSeconds": 3.432,
+      "narration": "俺月月交钱，咋一滴都没剩？",
+      "captions": [
+        {
+          "text": "俺月月交钱",
+          "startFrame": 90,
+          "endFrame": 134
+        },
+        {
+          "text": "咋一滴都没剩？",
+          "startFrame": 134,
+          "endFrame": 193
+        }
+      ]
+    },
+    {
+      "id": "reveal",
+      "startFrame": 210,
+      "durationInFrames": 180,
+      "speechSeconds": 5.784,
+      "narration": "你把养老保险，当成存蜂蜜啦！看这两笔账。",
+      "captions": [
+        {
+          "text": "你把养老保险",
+          "startFrame": 210,
+          "endFrame": 258
+        },
+        {
+          "text": "当成存蜂蜜啦！",
+          "startFrame": 258,
+          "endFrame": 322
+        },
+        {
+          "text": "看这两笔账。",
+          "startFrame": 322,
+          "endFrame": 384
+        }
+      ]
+    },
+    {
+      "id": "two",
+      "startFrame": 390,
+      "durationInFrames": 225,
+      "speechSeconds": 6.888,
+      "narration": "在蜂蜜厂上班，厂里交的进统筹基金，你交的记入个人账户。",
+      "captions": [
+        {
+          "text": "在蜂蜜厂上班",
+          "startFrame": 390,
+          "endFrame": 441
+        },
+        {
+          "text": "厂里交的进统筹基金",
+          "startFrame": 441,
+          "endFrame": 514
+        },
+        {
+          "text": "你交的记入个人账户。",
+          "startFrame": 514,
+          "endFrame": 597
+        }
+      ]
+    },
+    {
+      "id": "flow",
+      "startFrame": 615,
+      "durationInFrames": 150,
+      "speechSeconds": 4.56,
+      "narration": "统筹基金，给现在退休的熊大发一部分养老金。",
+      "captions": [
+        {
+          "text": "统筹基金",
+          "startFrame": 615,
+          "endFrame": 647
+        },
+        {
+          "text": "给现在退休的熊大发一部分养老金。",
+          "startFrame": 647,
+          "endFrame": 752
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "startFrame": 765,
+      "durationInFrames": 195,
+      "speechSeconds": 5.928,
+      "narration": "等你退休，个人账户再按规定算一份，两份一起领。",
+      "captions": [
+        {
+          "text": "等你退休",
+          "startFrame": 765,
+          "endFrame": 803
+        },
+        {
+          "text": "个人账户再按规定算一份",
+          "startFrame": 803,
+          "endFrame": 881
+        },
+        {
+          "text": "两份一起领。",
+          "startFrame": 881,
+          "endFrame": 943
+        }
+      ]
+    },
+    {
+      "id": "aging",
+      "startFrame": 960,
+      "durationInFrames": 120,
+      "speechSeconds": 3.72,
+      "narration": "可要是采蜜的少了，领蜜的多了呢？",
+      "captions": [
+        {
+          "text": "可要是采蜜的少了",
+          "startFrame": 960,
+          "endFrame": 1017
+        },
+        {
+          "text": "领蜜的多了呢？",
+          "startFrame": 1017,
+          "endFrame": 1072
+        }
+      ]
+    },
+    {
+      "id": "fiscal",
+      "startFrame": 1080,
+      "durationInFrames": 180,
+      "speechSeconds": 5.16,
+      "narration": "每个人分担就重了。基金不够发，财政会补。",
+      "captions": [
+        {
+          "text": "每个人分担就重了。",
+          "startFrame": 1080,
+          "endFrame": 1151
+        },
+        {
+          "text": "基金不够发",
+          "startFrame": 1151,
+          "endFrame": 1185
+        },
+        {
+          "text": "财政会补。",
+          "startFrame": 1185,
+          "endFrame": 1235
+        }
+      ]
+    },
+    {
+      "id": "machine",
+      "startFrame": 1260,
+      "durationInFrames": 240,
+      "speechSeconds": 7.704,
+      "narration": "还得让就业更多，工资更高。采蜜效率提高，养老才更有底气。",
+      "captions": [
+        {
+          "text": "还得让就业更多",
+          "startFrame": 1260,
+          "endFrame": 1316
+        },
+        {
+          "text": "工资更高。",
+          "startFrame": 1316,
+          "endFrame": 1364
+        },
+        {
+          "text": "采蜜效率提高",
+          "startFrame": 1364,
+          "endFrame": 1413
+        },
+        {
+          "text": "养老才更有底气。",
+          "startFrame": 1413,
+          "endFrame": 1492
+        }
+      ]
+    },
+    {
+      "id": "understand",
+      "startFrame": 1500,
+      "durationInFrames": 165,
+      "speechSeconds": 5.016,
+      "narration": "懂了！今天帮老人，自己也在攒养老权益！",
+      "captions": [
+        {
+          "text": "懂了！",
+          "startFrame": 1500,
+          "endFrame": 1538
+        },
+        {
+          "text": "今天帮老人",
+          "startFrame": 1538,
+          "endFrame": 1577
+        },
+        {
+          "text": "自己也在攒养老权益！",
+          "startFrame": 1577,
+          "endFrame": 1651
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "startFrame": 1665,
+      "durationInFrames": 135,
+      "speechSeconds": 3.624,
+      "narration": "那俺这罐真蜂蜜，能喝了吧？",
+      "captions": [
+        {
+          "text": "那俺这罐真蜂蜜",
+          "startFrame": 1665,
+          "endFrame": 1723
+        },
+        {
+          "text": "能喝了吧？",
+          "startFrame": 1723,
+          "endFrame": 1774
+        }
+      ]
+    }
+  ],
+  "bpm": 120,
+  "beatsPerBar": 4,
+  "framesPerBeat": 15
+}

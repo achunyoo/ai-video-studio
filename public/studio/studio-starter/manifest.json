@@ -1,0 +1,1024 @@
+{
+  "schemaVersion": 1,
+  "originalComposition": true,
+  "engine": "studio-dls-pcm-v1",
+  "sampleBank": {
+    "name": "gm.dls",
+    "sha256": "3229b09b9d7d9f3f4793b0d9b34fe6abc75cfa4a2503c0c90f43ff651ba7f2c0",
+    "renderer": "PCM DLS sampler; simplified envelopes; no DLS articulation matrix"
+  },
+  "plan": {
+    "meter": 4,
+    "bpm": 112,
+    "mode": "major",
+    "instruments": [
+      "harpsichord",
+      "pizzicato",
+      "cello",
+      "oboe",
+      "flute"
+    ],
+    "purpose": "Quick, witty explanations and character exchanges",
+    "preset": "baroque-bright",
+    "key": "D",
+    "sections": [
+      {
+        "fromBeat": 0,
+        "toBeat": 12,
+        "mood": "warm",
+        "energy": 0.55
+      },
+      {
+        "fromBeat": 12,
+        "toBeat": 27.004444444444445,
+        "mood": "bright",
+        "energy": 0.8
+      }
+    ],
+    "seed": 81557
+  },
+  "bpm": 112,
+  "meter": 4,
+  "beatsPerBar": 4,
+  "beatSeconds": 0.5357142857142857,
+  "durationSeconds": 14.466666666666667,
+  "sampleRate": 48000,
+  "channels": 2,
+  "sampleFrames": 694400,
+  "peakDbfs": -1.939,
+  "rmsDbfs": -18.915,
+  "instruments": {
+    "harpsichord": 6,
+    "pizzicato": 45,
+    "cello": 42,
+    "oboe": 68,
+    "flute": 73
+  },
+  "noteEvents": 133,
+  "notes": [
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 1.0,
+      "seconds": 0.535714,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 1.0,
+      "seconds": 0.535714,
+      "instrument": "pizzicato",
+      "midi": 57,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 2.0,
+      "seconds": 1.071429,
+      "instrument": "cello",
+      "midi": 45,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 2.0,
+      "seconds": 1.071429,
+      "instrument": "pizzicato",
+      "midi": 50,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 3.0,
+      "seconds": 1.607143,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 3.0,
+      "seconds": 1.607143,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "oboe",
+      "midi": 62,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 0.5,
+      "seconds": 0.267857,
+      "instrument": "harpsichord",
+      "midi": 66,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 1.5,
+      "seconds": 0.803571,
+      "instrument": "harpsichord",
+      "midi": 69,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 1.5,
+      "seconds": 0.803571,
+      "instrument": "oboe",
+      "midi": 69,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 2.0,
+      "seconds": 1.071429,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 2.5,
+      "seconds": 1.339286,
+      "instrument": "harpsichord",
+      "midi": 66,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 2.5,
+      "seconds": 1.339286,
+      "instrument": "oboe",
+      "midi": 66,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 3.5,
+      "seconds": 1.875,
+      "instrument": "harpsichord",
+      "midi": 69,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 0.75,
+      "seconds": 0.401786,
+      "instrument": "harpsichord",
+      "midi": 50,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 1.25,
+      "seconds": 0.669643,
+      "instrument": "harpsichord",
+      "midi": 57,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 2.75,
+      "seconds": 1.473214,
+      "instrument": "harpsichord",
+      "midi": 54,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 3.25,
+      "seconds": 1.741071,
+      "instrument": "harpsichord",
+      "midi": 50,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 4.0,
+      "seconds": 2.142857,
+      "instrument": "cello",
+      "midi": 47,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 4.0,
+      "seconds": 2.142857,
+      "instrument": "pizzicato",
+      "midi": 62,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 5.0,
+      "seconds": 2.678571,
+      "instrument": "cello",
+      "midi": 47,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 5.0,
+      "seconds": 2.678571,
+      "instrument": "pizzicato",
+      "midi": 66,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 6.0,
+      "seconds": 3.214286,
+      "instrument": "cello",
+      "midi": 54,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 6.0,
+      "seconds": 3.214286,
+      "instrument": "pizzicato",
+      "midi": 59,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 7.0,
+      "seconds": 3.75,
+      "instrument": "cello",
+      "midi": 47,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 7.0,
+      "seconds": 3.75,
+      "instrument": "pizzicato",
+      "midi": 62,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 4.0,
+      "seconds": 2.142857,
+      "instrument": "harpsichord",
+      "midi": 74,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 4.5,
+      "seconds": 2.410714,
+      "instrument": "harpsichord",
+      "midi": 78,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 5.5,
+      "seconds": 2.946429,
+      "instrument": "harpsichord",
+      "midi": 71,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 6.0,
+      "seconds": 3.214286,
+      "instrument": "harpsichord",
+      "midi": 74,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 6.5,
+      "seconds": 3.482143,
+      "instrument": "harpsichord",
+      "midi": 78,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 7.5,
+      "seconds": 4.017857,
+      "instrument": "harpsichord",
+      "midi": 71,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 4.75,
+      "seconds": 2.544643,
+      "instrument": "harpsichord",
+      "midi": 66,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 5.25,
+      "seconds": 2.8125,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 6.75,
+      "seconds": 3.616071,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 7.25,
+      "seconds": 3.883929,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 8.0,
+      "seconds": 4.285714,
+      "instrument": "cello",
+      "midi": 43,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 8.0,
+      "seconds": 4.285714,
+      "instrument": "pizzicato",
+      "midi": 59,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 9.0,
+      "seconds": 4.821429,
+      "instrument": "cello",
+      "midi": 43,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 9.0,
+      "seconds": 4.821429,
+      "instrument": "pizzicato",
+      "midi": 62,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 10.0,
+      "seconds": 5.357143,
+      "instrument": "cello",
+      "midi": 50,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 10.0,
+      "seconds": 5.357143,
+      "instrument": "pizzicato",
+      "midi": 55,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 11.0,
+      "seconds": 5.892857,
+      "instrument": "cello",
+      "midi": 43,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 11.0,
+      "seconds": 5.892857,
+      "instrument": "pizzicato",
+      "midi": 59,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 8.0,
+      "seconds": 4.285714,
+      "instrument": "harpsichord",
+      "midi": 74,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 8.5,
+      "seconds": 4.553571,
+      "instrument": "harpsichord",
+      "midi": 67,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 9.5,
+      "seconds": 5.089286,
+      "instrument": "harpsichord",
+      "midi": 71,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 10.0,
+      "seconds": 5.357143,
+      "instrument": "harpsichord",
+      "midi": 74,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 10.5,
+      "seconds": 5.625,
+      "instrument": "harpsichord",
+      "midi": 67,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 11.5,
+      "seconds": 6.160714,
+      "instrument": "harpsichord",
+      "midi": 71,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 8.75,
+      "seconds": 4.6875,
+      "instrument": "harpsichord",
+      "midi": 59,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 9.25,
+      "seconds": 4.955357,
+      "instrument": "harpsichord",
+      "midi": 59,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 10.75,
+      "seconds": 5.758929,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 11.25,
+      "seconds": 6.026786,
+      "instrument": "harpsichord",
+      "midi": 59,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 12.0,
+      "seconds": 6.428571,
+      "instrument": "cello",
+      "midi": 45,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 12.0,
+      "seconds": 6.428571,
+      "instrument": "pizzicato",
+      "midi": 61,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 13.0,
+      "seconds": 6.964286,
+      "instrument": "cello",
+      "midi": 45,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 13.0,
+      "seconds": 6.964286,
+      "instrument": "pizzicato",
+      "midi": 64,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 14.0,
+      "seconds": 7.5,
+      "instrument": "cello",
+      "midi": 52,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 14.0,
+      "seconds": 7.5,
+      "instrument": "pizzicato",
+      "midi": 57,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 15.0,
+      "seconds": 8.035714,
+      "instrument": "cello",
+      "midi": 45,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 15.0,
+      "seconds": 8.035714,
+      "instrument": "pizzicato",
+      "midi": 61,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 12.0,
+      "seconds": 6.428571,
+      "instrument": "harpsichord",
+      "midi": 69,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 12.0,
+      "seconds": 6.428571,
+      "instrument": "oboe",
+      "midi": 69,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 12.5,
+      "seconds": 6.696429,
+      "instrument": "harpsichord",
+      "midi": 73,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 13.5,
+      "seconds": 7.232143,
+      "instrument": "harpsichord",
+      "midi": 76,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 13.5,
+      "seconds": 7.232143,
+      "instrument": "oboe",
+      "midi": 76,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 14.0,
+      "seconds": 7.5,
+      "instrument": "harpsichord",
+      "midi": 69,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 14.5,
+      "seconds": 7.767857,
+      "instrument": "harpsichord",
+      "midi": 73,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 14.5,
+      "seconds": 7.767857,
+      "instrument": "oboe",
+      "midi": 73,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 15.5,
+      "seconds": 8.303571,
+      "instrument": "harpsichord",
+      "midi": 76,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 12.75,
+      "seconds": 6.830357,
+      "instrument": "harpsichord",
+      "midi": 57,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 13.25,
+      "seconds": 7.098214,
+      "instrument": "harpsichord",
+      "midi": 64,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 14.75,
+      "seconds": 7.901786,
+      "instrument": "harpsichord",
+      "midi": 57,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 15.25,
+      "seconds": 8.169643,
+      "instrument": "harpsichord",
+      "midi": 64,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 16.0,
+      "seconds": 8.571429,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 16.0,
+      "seconds": 8.571429,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 17.0,
+      "seconds": 9.107143,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 17.0,
+      "seconds": 9.107143,
+      "instrument": "pizzicato",
+      "midi": 57,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 18.0,
+      "seconds": 9.642857,
+      "instrument": "cello",
+      "midi": 45,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 18.0,
+      "seconds": 9.642857,
+      "instrument": "pizzicato",
+      "midi": 50,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 19.0,
+      "seconds": 10.178571,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 19.0,
+      "seconds": 10.178571,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 16.0,
+      "seconds": 8.571429,
+      "instrument": "harpsichord",
+      "midi": 66,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 16.0,
+      "seconds": 8.571429,
+      "instrument": "oboe",
+      "midi": 66,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 16.5,
+      "seconds": 8.839286,
+      "instrument": "harpsichord",
+      "midi": 69,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 17.5,
+      "seconds": 9.375,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 17.5,
+      "seconds": 9.375,
+      "instrument": "oboe",
+      "midi": 62,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 18.0,
+      "seconds": 9.642857,
+      "instrument": "harpsichord",
+      "midi": 66,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 18.5,
+      "seconds": 9.910714,
+      "instrument": "harpsichord",
+      "midi": 69,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 18.5,
+      "seconds": 9.910714,
+      "instrument": "oboe",
+      "midi": 69,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 19.5,
+      "seconds": 10.446429,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 16.75,
+      "seconds": 8.973214,
+      "instrument": "harpsichord",
+      "midi": 54,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 17.25,
+      "seconds": 9.241071,
+      "instrument": "harpsichord",
+      "midi": 57,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 18.75,
+      "seconds": 10.044643,
+      "instrument": "harpsichord",
+      "midi": 50,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 19.25,
+      "seconds": 10.3125,
+      "instrument": "harpsichord",
+      "midi": 57,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 20.0,
+      "seconds": 10.714286,
+      "instrument": "cello",
+      "midi": 47,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 20.0,
+      "seconds": 10.714286,
+      "instrument": "pizzicato",
+      "midi": 62,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 21.0,
+      "seconds": 11.25,
+      "instrument": "cello",
+      "midi": 47,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 21.0,
+      "seconds": 11.25,
+      "instrument": "pizzicato",
+      "midi": 66,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 22.0,
+      "seconds": 11.785714,
+      "instrument": "cello",
+      "midi": 54,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 22.0,
+      "seconds": 11.785714,
+      "instrument": "pizzicato",
+      "midi": 59,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 23.0,
+      "seconds": 12.321429,
+      "instrument": "cello",
+      "midi": 47,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 23.0,
+      "seconds": 12.321429,
+      "instrument": "pizzicato",
+      "midi": 62,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 20.0,
+      "seconds": 10.714286,
+      "instrument": "harpsichord",
+      "midi": 78,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 20.5,
+      "seconds": 10.982143,
+      "instrument": "harpsichord",
+      "midi": 71,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 21.5,
+      "seconds": 11.517857,
+      "instrument": "harpsichord",
+      "midi": 74,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 22.0,
+      "seconds": 11.785714,
+      "instrument": "harpsichord",
+      "midi": 78,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 22.5,
+      "seconds": 12.053571,
+      "instrument": "harpsichord",
+      "midi": 71,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 23.5,
+      "seconds": 12.589286,
+      "instrument": "harpsichord",
+      "midi": 74,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 20.75,
+      "seconds": 11.116071,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 21.25,
+      "seconds": 11.383929,
+      "instrument": "harpsichord",
+      "midi": 59,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 22.75,
+      "seconds": 12.1875,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 23.25,
+      "seconds": 12.455357,
+      "instrument": "harpsichord",
+      "midi": 66,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 24.0,
+      "seconds": 12.857143,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 24.0,
+      "seconds": 12.857143,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 25.0,
+      "seconds": 13.392857,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 25.0,
+      "seconds": 13.392857,
+      "instrument": "pizzicato",
+      "midi": 57,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 26.0,
+      "seconds": 13.928571,
+      "instrument": "cello",
+      "midi": 45,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 26.0,
+      "seconds": 13.928571,
+      "instrument": "pizzicato",
+      "midi": 50,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 27.0,
+      "seconds": 14.464286,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 27.0,
+      "seconds": 14.464286,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 24.0,
+      "seconds": 12.857143,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 24.5,
+      "seconds": 13.125,
+      "instrument": "harpsichord",
+      "midi": 66,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 25.5,
+      "seconds": 13.660714,
+      "instrument": "harpsichord",
+      "midi": 69,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 26.0,
+      "seconds": 13.928571,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 26.5,
+      "seconds": 14.196429,
+      "instrument": "harpsichord",
+      "midi": 66,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 24.75,
+      "seconds": 13.258929,
+      "instrument": "harpsichord",
+      "midi": 50,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 25.25,
+      "seconds": 13.526786,
+      "instrument": "harpsichord",
+      "midi": 54,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 26.75,
+      "seconds": 14.330357,
+      "instrument": "harpsichord",
+      "midi": 54,
+      "durationBeats": 0.15
+    }
+  ],
+  "beatGridSeconds": [
+    0.0,
+    0.535714,
+    1.071429,
+    1.607143,
+    2.142857,
+    2.678571,
+    3.214286,
+    3.75,
+    4.285714,
+    4.821429,
+    5.357143,
+    5.892857,
+    6.428571,
+    6.964286,
+    7.5,
+    8.035714,
+    8.571429,
+    9.107143,
+    9.642857,
+    10.178571,
+    10.714286,
+    11.25,
+    11.785714,
+    12.321429,
+    12.857143,
+    13.392857,
+    13.928571,
+    14.464286
+  ],
+  "warnings": [
+    "Sample-based chamber sketch, not a live orchestra or a music-generation model. Composition and arrangement are original; the DLS sample bank is locally supplied and not redistributed."
+  ]
+}

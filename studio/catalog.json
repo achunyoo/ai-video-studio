@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    "layers",
+    "title",
+    "explainer",
+    "comparison",
+    "chart",
+    "product",
+    "dialogue",
+    "closing"
+  ],
+  "backgrounds": [
+    "paper",
+    "studio",
+    "light",
+    "dark",
+    "gradient"
+  ],
+  "objects": [
+    "text",
+    "card",
+    "shape",
+    "icon",
+    "person",
+    "bars",
+    "arrow"
+  ],
+  "motions": [
+    "x",
+    "y",
+    "scale",
+    "rotation",
+    "opacity"
+  ],
+  "transitions": [
+    "cut",
+    "fade",
+    "wipe",
+    "iris"
+  ],
+  "voices": {
+    "edge": "Network Edge Neural TTS with hashed cache",
+    "file": "Imported recording with matching transcript"
+  },
+  "musicPresets": [
+    "baroque-bright",
+    "chamber-waltz",
+    "piano-minimal",
+    "tension-strings"
+  ]
+}

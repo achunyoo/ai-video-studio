@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "originalComposition": true,
+  "engine": "studio-dls-pcm-v1",
+  "sampleBank": {
+    "name": "gm.dls",
+    "sha256": "3229b09b9d7d9f3f4793b0d9b34fe6abc75cfa4a2503c0c90f43ff651ba7f2c0",
+    "renderer": "PCM DLS sampler; simplified envelopes; no DLS articulation matrix"
+  },
+  "plan": {
+    "meter": 4,
+    "bpm": 112,
+    "mode": "minor",
+    "instruments": [
+      "strings",
+      "cello",
+      "violin"
+    ],
+    "purpose": "Pressure, scarcity or a narrative reversal",
+    "preset": "tension-strings",
+    "key": "D",
+    "seed": 81557,
+    "sections": []
+  },
+  "bpm": 112,
+  "meter": 4,
+  "beatsPerBar": 4,
+  "beatSeconds": 0.5357142857142857,
+  "durationSeconds": 2.0,
+  "sampleRate": 48000,
+  "channels": 2,
+  "sampleFrames": 96000,
+  "peakDbfs": -1.939,
+  "rmsDbfs": -14.869,
+  "instruments": {
+    "strings": 48,
+    "cello": 42,
+    "violin": 40
+  },
+  "noteEvents": 10,
+  "notes": [
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 3.88
+    },
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "violin",
+      "midi": 50,
+      "durationBeats": 0.28
+    },
+    {
+      "beat": 0.5,
+      "seconds": 0.267857,
+      "instrument": "violin",
+      "midi": 53,
+      "durationBeats": 0.28
+    },
+    {
+      "beat": 1.0,
+      "seconds": 0.535714,
+      "instrument": "violin",
+      "midi": 57,
+      "durationBeats": 0.28
+    },
+    {
+      "beat": 1.5,
+      "seconds": 0.803571,
+      "instrument": "violin",
+      "midi": 50,
+      "durationBeats": 0.28
+    },
+    {
+      "beat": 2.0,
+      "seconds": 1.071429,
+      "instrument": "violin",
+      "midi": 53,
+      "durationBeats": 0.28
+    },
+    {
+      "beat": 2.5,
+      "seconds": 1.339286,
+      "instrument": "violin",
+      "midi": 57,
+      "durationBeats": 0.28
+    },
+    {
+      "beat": 3.0,
+      "seconds": 1.607143,
+      "instrument": "violin",
+      "midi": 50,
+      "durationBeats": 0.28
+    },
+    {
+      "beat": 3.5,
+      "seconds": 1.875,
+      "instrument": "violin",
+      "midi": 53,
+      "durationBeats": 0.28
+    },
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "violin",
+      "midi": 69,
+      "durationBeats": 3.85
+    }
+  ],
+  "beatGridSeconds": [
+    0.0,
+    0.535714,
+    1.071429,
+    1.607143
+  ],
+  "warnings": [
+    "Sample-based chamber sketch, not a live orchestra or a music-generation model. Composition and arrangement are original; the DLS sample bank is locally supplied and not redistributed."
+  ]
+}

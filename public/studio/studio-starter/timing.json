@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "fps": 30,
+  "bpm": 112,
+  "meter": 4,
+  "durationInFrames": 434,
+  "totalSeconds": 14.466666666666667,
+  "scenes": [
+    {
+      "id": "welcome",
+      "voice": "narrator",
+      "narration": "这里是你的森林视频工作室。",
+      "pauseAfterSeconds": 0.25,
+      "visual": {
+        "template": "dialogue",
+        "background": "forest-day",
+        "cast": [
+          {
+            "id": "bear-gold",
+            "pose": "wave"
+          }
+        ],
+        "title": "一套流程，反复创作",
+        "subtitle": "欢迎来到森林工作室",
+        "transition": {
+          "type": "fade",
+          "durationFrames": 10
+        }
+      },
+      "index": 0,
+      "startFrame": 0,
+      "durationInFrames": 96,
+      "speechSeconds": 2.424,
+      "speechFile": "studio/studio-starter/welcome.mp3",
+      "alignment": "estimated-phrases",
+      "captions": [
+        {
+          "text": "这里是你的森林视频工作室。",
+          "startFrame": 0,
+          "endFrame": 73
+        }
+      ]
+    },
+    {
+      "id": "library",
+      "voice": "bear",
+      "narration": "角色、场景和镜头，都可以成为自己的素材库。",
+      "pauseAfterSeconds": 0.3,
+      "subtitles": [
+        "角色、场景和镜头",
+        "都能成为自己的素材库"
+      ],
+      "visual": {
+        "template": "flow",
+        "background": "forest-night",
+        "cast": [
+          {
+            "id": "bear-gold",
+            "pose": "point"
+          },
+          {
+            "id": "worker",
+            "pose": "wave"
+          }
+        ],
+        "title": "你的角色与场景库",
+        "subtitle": "矢量组件，逐步积累",
+        "transition": {
+          "type": "wipe",
+          "durationFrames": 12
+        }
+      },
+      "index": 1,
+      "startFrame": 96,
+      "durationInFrames": 161,
+      "speechSeconds": 4.536,
+      "speechFile": "studio/studio-starter/library.mp3",
+      "alignment": "estimated-phrases",
+      "captions": [
+        {
+          "text": "角色、场景和镜头",
+          "startFrame": 96,
+          "endFrame": 156
+        },
+        {
+          "text": "都能成为自己的素材库",
+          "startFrame": 156,
+          "endFrame": 233
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "voice": "narrator",
+      "narration": "配音、字幕和古典配乐，跟着同一条时间轴准确同步。",
+      "pauseAfterSeconds": 0.7,
+      "visual": {
+        "template": "closing",
+        "background": "paper",
+        "cast": [
+          {
+            "id": "bear-russet",
+            "pose": "hold"
+          }
+        ],
+        "title": "声音与画面，同步呼吸",
+        "subtitle": "配音 · 字幕 · 节拍 · 运镜",
+        "transition": {
+          "type": "fade",
+          "durationFrames": 12
+        }
+      },
+      "index": 2,
+      "startFrame": 257,
+      "durationInFrames": 177,
+      "speechSeconds": 4.92,
+      "speechFile": "studio/studio-starter/sound.mp3",
+      "alignment": "estimated-phrases",
+      "captions": [
+        {
+          "text": "配音、",
+          "startFrame": 257,
+          "endFrame": 275
+        },
+        {
+          "text": "字幕和古典配乐，",
+          "startFrame": 275,
+          "endFrame": 324
+        },
+        {
+          "text": "跟着同一条时间轴准确同步。",
+          "startFrame": 324,
+          "endFrame": 405
+        }
+      ]
+    }
+  ]
+}

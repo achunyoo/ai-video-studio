@@ -1,0 +1,18 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url));
+const bin=path.join(root,'node_modules/@remotion/compositor-win32-x64-msvc');
+const file=path.resolve(root,'../../视频最终产出/狗熊岭_养老蜜_60秒_30fps.mp4');
+const compatible=path.join(root,'output/pension-reboot/compatible.mp4');
+const args=['-hide_banner','-loglevel','error','-y','-i',file,'-vf','scale=in_range=full:out_range=limited:out_color_matrix=bt709,format=yuv420p','-c:v','libx264','-preset','fast','-crf','17','-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','copy','-movflags','+faststart',compatible];
+const r=spawnSync(path.join(bin,'ffmpeg.exe'),args,{encoding:'utf8',windowsHide:true});
+if(r.status!==0)throw new Error(r.stderr);
+const p=spawnSync(path.join(bin,'ffprobe.exe'),['-v','error','-show_streams','-show_format','-of','json',compatible],{encoding:'utf8',windowsHide:true});
+const info=JSON.parse(p.stdout);
+if(info.streams[0].pix_fmt!=='yuv420p')throw new Error('Conversion failed');
+fs.renameSync(file,path.join(root,'output/pension-reboot/full-range-master.mp4'));
+fs.renameSync(compatible,file);
+fs.writeFileSync(path.join(root,'output/pension-reboot/ffprobe.json'),p.stdout);
+console.log('Converted full-range master to BT.709 limited-range yuv420p delivery');

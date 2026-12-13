@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "programNumbering": "GM zero-based",
+  "instruments": {
+    "piano": {"program": 0, "name": "Acoustic grand piano", "styles": ["piano-minimal", "chamber-waltz"]},
+    "harpsichord": {"program": 6, "name": "Harpsichord", "styles": ["baroque-bright"]},
+    "violin": {"program": 40, "name": "Violin", "styles": ["chamber-waltz", "tension-strings"]},
+    "cello": {"program": 42, "name": "Cello", "styles": ["baroque-bright", "chamber-waltz", "tension-strings"]},
+    "pizzicato": {"program": 45, "name": "Pizzicato strings", "styles": ["baroque-bright", "chamber-waltz"]},
+    "strings": {"program": 48, "name": "String ensemble", "styles": ["tension-strings"]},
+    "oboe": {"program": 68, "name": "Oboe", "styles": ["baroque-bright", "chamber-waltz"]},
+    "flute": {"program": 73, "name": "Flute", "styles": ["baroque-bright", "chamber-waltz"]},
+    "woodblock": {"program": 115, "name": "Woodblock", "styles": ["baroque-bright"]}
+  },
+  "presets": {
+    "baroque-bright": {"meter": 4, "bpm": 120, "mode": "major", "instruments": ["harpsichord", "pizzicato", "cello", "oboe", "flute"], "purpose": "Quick, witty explanations and character exchanges"},
+    "chamber-waltz": {"meter": 3, "bpm": 126, "mode": "major", "instruments": ["piano", "pizzicato", "cello", "violin"], "purpose": "Warm storytelling with a three-beat sway"},
+    "piano-minimal": {"meter": 4, "bpm": 84, "mode": "major", "instruments": ["piano"], "purpose": "Quiet explanation or reflective ending"},
+    "tension-strings": {"meter": 4, "bpm": 112, "mode": "minor", "instruments": ["strings", "cello", "violin"], "purpose": "Pressure, scarcity or a narrative reversal"}
+  }
+}

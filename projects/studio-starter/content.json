@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "brief": {
+    "audience": "需要快速掌握一个新主题的短视频观众",
+    "coreQuestion": "怎样在动手制作前先验证视频方向？",
+    "takeaway": "先确认内容和口播，再用短 MVP 验证视听方向，之后才细化",
+    "angle": "用三步演示一次轻量的视频创作流程",
+    "tone": "直接、友好、节奏明快",
+    "hook": "先别急着做完整条视频。"
+  },
+  "voices": {
+    "narrator": {"name": "zh-CN-YunyangNeural", "rate": "+4%", "pitch": "+0Hz"}
+  },
+  "scenes": [
+    {"id": "hook", "voice": "narrator", "narration": "先别急着做完整条视频。", "screen": {"headline": "先别做完整条", "subtitle": "用短片段验证方向", "objects": [{"id": "hook-card", "type": "card", "text": "先验证，再扩展", "value": "15 秒 MVP", "fill": "#fff3dc", "color": "#183333"}]}},
+    {"id": "three-steps", "voice": "narrator", "narration": "先把观点和口播写清楚，再让导演模块安排画面如何出现和移动。", "screen": {"headline": "内容与画面，分开规划", "subtitle": "观点先定 · 镜头再排", "objects": [{"id": "steps-chart", "type": "bars", "values": [48, 76, 100], "labels": ["观点", "口播", "镜头"], "fill": "#f0b550", "color": "#fff3dc"}]}},
+    {"id": "expand", "voice": "narrator", "narration": "确认前十五秒有效，再接着生成后面的内容，最后才做精修和正式输出。", "screen": {"headline": "满意后，再扩成完整视频", "subtitle": "TTS 实测 · 节拍对齐 · 逐段渲染", "objects": [{"id": "final-card", "type": "card", "text": "先做对方向", "value": "然后再精修", "fill": "#fff3dc", "color": "#183333"}]}}
+  ]
+}

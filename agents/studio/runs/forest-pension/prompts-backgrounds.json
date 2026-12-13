@@ -1,0 +1,73 @@
+{
+  "story": "forest-pension",
+  "kind": "empty-backgrounds",
+  "reference": "public/characters/松林小屋场景.png",
+  "backgrounds": [
+    {
+      "id": "porch-jar-closed",
+      "purpose": "门廊上只有一只盖着盖的大陶罐，像一口封存的库存；人以后站在罐子旁边的空地上",
+      "prompt": "Wide 16:9 empty background plate for later compositing. Original warm 3D storybook light, close to a sunlit pine-forest log cabin: honey-colored timber, soft rounded volume, gentle painterly shading, golden sun rays, pale blue sky, moss, and a few wildflowers. Not flat vector, not photoreal, not a commercial animation style. Absolutely no people, no animals, no birds, no insects, no silhouettes, no faces, no hands, no footprints. No readable text, letters, numbers, labels, signs, emblems, logos, corner stamps, or watermarks. Keep the upper-left third as open sky or soft foliage for a later title. Keep the bottom fifth as open, uncluttered ground for subtitles, with nothing important sitting in that band. Leave one clear standing patch of visible floor in the lower middle, large enough for two or three characters to be placed later, with an obvious ground plane and no prop blocking their feet. A simple log cabin sits back in the pines, with a wide wooden porch and two low steps. The porch foreground is mostly empty. One large plain clay jar with a wooden lid fully closed stands on the porch floor, slightly right of center. No honey is visible. No extra jars, barrels, bridges, streams, fences, stools, or firewood crowding the porch. The clear standing patch is on the left side of the porch, between the steps and the closed jar.",
+      "avoid": "不要人物、动物、剪影和脚印。不要文字、数字、标签、logo 和水印。不要揭开盖子，不要露出蜂蜜，不要成排罐子、仓库或地窖。不要把门口堆满桥、河和木桶。不要挡住左上标题空、底部字幕空和左侧站人空地。",
+      "judge": [
+        "只有一只盖严的大陶罐，看不见蜂蜜，也没有库存堆",
+        "门廊左侧有一块能站人的空地，底部和左上留空",
+        "没有人、没有字、没有 logo、没有水印"
+      ]
+    },
+    {
+      "id": "porch-jar-open",
+      "purpose": "同一扇门廊，罐子打开，能看见里面的蜂蜜，说明这个月的蜜就在罐口，不是隔年仓库",
+      "prompt": "Wide 16:9 empty background plate for later compositing. Original warm 3D storybook light, close to a sunlit pine-forest log cabin: honey-colored timber, soft rounded volume, gentle painterly shading, golden sun rays, pale blue sky, moss, and a few wildflowers. Not flat vector, not photoreal, not a commercial animation style. Absolutely no people, no animals, no birds, no insects, no silhouettes, no faces, no hands, no footprints. No readable text, letters, numbers, labels, signs, emblems, logos, corner stamps, or watermarks. Keep the upper-left third as open sky or soft foliage for a later title. Keep the bottom fifth as open, uncluttered ground for subtitles, with nothing important sitting in that band. Leave one clear standing patch of visible floor in the lower middle, large enough for two or three characters to be placed later, with an obvious ground plane and no prop blocking their feet. Use the same cabin, porch, camera, and jar position as a closed-jar porch plate: cabin back in the pines, wide empty wooden porch, jar slightly right of center, standing patch on the left. The only change is that the wooden lid is off and leaning against the jar, and the open mouth shows a shallow pool of golden honey. One jar only. No spoon, no drip trail, no second jar, no shelves, no cellar.",
+      "avoid": "不要人物、动物、剪影和脚印。不要文字、数字、标签、logo 和水印。不要把盖子盖上，不要堆很多罐子，不要仓库货架。不要换机位或改木屋造型。不要挡住左侧站人空地、左上标题空和底部字幕空。",
+      "judge": [
+        "与关盖门廊是同一木屋和同一只罐子的位置，只是盖子打开",
+        "罐口能看见蜂蜜，旁边没有第二只罐子或仓库",
+        "左侧能站人，没有人、没有字、没有水印"
+      ]
+    },
+    {
+      "id": "path-out",
+      "purpose": "近处是空的林间路口，小路通向山外，出口还在，人可以离开",
+      "prompt": "Wide 16:9 empty background plate for later compositing. Original warm 3D storybook light, close to a sunlit pine-forest log cabin: honey-colored timber, soft rounded volume, gentle painterly shading, golden sun rays, pale blue sky, moss, and a few wildflowers. Not flat vector, not photoreal, not a commercial animation style. Absolutely no people, no animals, no birds, no insects, no silhouettes, no faces, no hands, no footprints. No readable text, letters, numbers, labels, signs, emblems, logos, corner stamps, or watermarks. Keep the upper-left third as open sky or soft foliage for a later title. Keep the bottom fifth as open, uncluttered ground for subtitles, with nothing important sitting in that band. Leave one clear standing patch of visible floor in the lower middle, large enough for two or three characters to be placed later, with an obvious ground plane and no prop blocking their feet. A quiet dirt path through tall pines. The near foreground is an empty wide patch of path where people could stand, with no luggage and no travelers. The path narrows and bends away between the trees toward a bright gap and faint blue mountains outside the forest. A small log cabin may sit far behind and to one side, but it must not block the path. No gate, no signboard, no footprints.",
+      "avoid": "不要人物、背影、旅人、动物或行李。不要文字、路牌、数字、logo 和水印。不要把近处堆满花草石块。不要让路在近处中断。不要挡住近处站人的路面、左上标题空和底部字幕空。",
+      "judge": [
+        "近处路面空，远处有一条通向山外的路",
+        "路上没有人、没有脚印、没有行李",
+        "没有路牌文字、logo 或水印，左上和底部留空"
+      ]
+    },
+    {
+      "id": "shop-ledger",
+      "purpose": "山货铺门口有柜台和一本空白账本，账本只是记录，铺里没有存货堆",
+      "prompt": "Wide 16:9 empty background plate for later compositing. Original warm 3D storybook light, close to a sunlit pine-forest log cabin: honey-colored timber, soft rounded volume, gentle painterly shading, golden sun rays, pale blue sky, moss, and a few wildflowers. Not flat vector, not photoreal, not a commercial animation style. Absolutely no people, no animals, no birds, no insects, no silhouettes, no faces, no hands, no footprints. No readable text, letters, numbers, labels, signs, emblems, logos, corner stamps, or watermarks. Keep the upper-left third as open sky or soft foliage for a later title. Keep the bottom fifth as open, uncluttered ground for subtitles, with nothing important sitting in that band. Leave one clear standing patch of visible floor in the lower middle, large enough for two or three characters to be placed later, with an obvious ground plane and no prop blocking their feet. A small timber mountain-goods stall at the edge of the pines, open front, one plain wooden counter. On the counter lies one thick closed book with a plain brown cover and no title, no lines, and no marks; it reads as a ledger only by its shape. The shelves behind are almost empty, with at most two plain baskets and one unlabeled wood bundle. No price tags. The standing patch is the empty ground directly in front of the counter.",
+      "avoid": "不要人物、店员、顾客和动物。不要任何文字、数字、横线、价格牌、招牌、logo 和水印。不要把账本画成写满字的页面。不要堆满货物。不要挡住柜台前的站人空地、左上标题空和底部字幕空。",
+      "judge": [
+        "能看出山货铺、柜台和一本没有任何字的账本",
+        "柜台前有空地可站人，货架几乎是空的",
+        "没有人、没有字、没有价格牌、没有水印"
+      ]
+    },
+    {
+      "id": "scale-jar",
+      "purpose": "一架简单天平，一边是罐子，另一边是空的，留给以后放更少的人，表示抚养的人手变少",
+      "prompt": "Wide 16:9 empty background plate for later compositing. Original warm 3D storybook light, close to a sunlit pine-forest log cabin: honey-colored timber, soft rounded volume, gentle painterly shading, golden sun rays, pale blue sky, moss, and a few wildflowers. Not flat vector, not photoreal, not a commercial animation style. Absolutely no people, no animals, no birds, no insects, no silhouettes, no faces, no hands, no footprints. No readable text, letters, numbers, labels, signs, emblems, logos, corner stamps, or watermarks. Keep the upper-left third as open sky or soft foliage for a later title. Keep the bottom fifth as open, uncluttered ground for subtitles, with nothing important sitting in that band. Leave one clear standing patch of visible floor in the lower middle, large enough for two or three characters to be placed later, with an obvious ground plane and no prop blocking their feet. A forest clearing in front of the distant log cabin. In the middle stands one simple wooden balance scale with two pans and no decoration. The right pan holds exactly one plain lidded clay honey jar. The left pan is completely empty and slightly higher, with open ground beside and in front of it as the standing patch. No weights shaped like people, no icons, no marks on the beam.",
+      "avoid": "不要人物、人偶、人头砝码、动物或剪影。不要文字、刻度数字、logo 和水印。不要两边都放罐子，不要一串罐子。不要复杂机器。不要挡住天平左侧的站人空地、左上标题空和底部字幕空。",
+      "judge": [
+        "一架木天平，右边只有一只罐子，左边盘子是空的",
+        "左侧空地能站人，画面里没有人",
+        "没有数字、文字、logo 或水印"
+      ]
+    },
+    {
+      "id": "dusk-shallow",
+      "purpose": "傍晚的松林里，同一只罐子明显变浅，留给结尾：人不再往里放，罐子就只剩一层底",
+      "prompt": "Wide 16:9 empty background plate for later compositing. Original warm 3D storybook light, close to a sunlit pine-forest log cabin: honey-colored timber, soft rounded volume, gentle painterly shading, golden sun rays, pale blue sky, moss, and a few wildflowers. Not flat vector, not photoreal, not a commercial animation style. Absolutely no people, no animals, no birds, no insects, no silhouettes, no faces, no hands, no footprints. No readable text, letters, numbers, labels, signs, emblems, logos, corner stamps, or watermarks. Keep the upper-left third as open sky or soft foliage for a later title. Keep the bottom fifth as open, uncluttered ground for subtitles, with nothing important sitting in that band. Leave one clear standing patch of visible floor in the lower middle, large enough for two or three characters to be placed later, with an obvious ground plane and no prop blocking their feet. The same pine forest and distant log cabin, now at warm dusk: lower sun, longer soft shadows, amber light cooling toward blue between the trees, still gentle and storybook, not dark horror. One large plain clay jar stands open on the empty ground, slightly right of center. Inside, the honey is only a thin shallow layer at the bottom, clearly low, not full and not bone-dry. The lid rests beside it. The standing patch is the open ground to the left of the jar. No extra jars.",
+      "avoid": "不要人物、动物、剪影和脚印。不要文字、数字、logo 和水印。不要把罐子画满，不要堆库存。不要漆黑或恐怖。不要挡住左侧站人空地、左上标题空和底部字幕空。",
+      "judge": [
+        "傍晚松林，一只打开的罐子，蜜面明显很浅",
+        "罐子左侧有空地能站人",
+        "没有人、没有字、没有 logo、没有水印"
+      ]
+    }
+  ]
+}

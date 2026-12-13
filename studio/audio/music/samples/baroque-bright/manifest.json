@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "originalComposition": true,
+  "engine": "studio-dls-pcm-v1",
+  "sampleBank": {
+    "name": "gm.dls",
+    "sha256": "3229b09b9d7d9f3f4793b0d9b34fe6abc75cfa4a2503c0c90f43ff651ba7f2c0",
+    "renderer": "PCM DLS sampler; simplified envelopes; no DLS articulation matrix"
+  },
+  "plan": {
+    "meter": 4,
+    "bpm": 120,
+    "mode": "major",
+    "instruments": [
+      "harpsichord",
+      "pizzicato",
+      "cello",
+      "oboe",
+      "flute"
+    ],
+    "purpose": "Quick, witty explanations and character exchanges",
+    "preset": "baroque-bright",
+    "key": "D",
+    "seed": 81557,
+    "sections": []
+  },
+  "bpm": 120,
+  "meter": 4,
+  "beatsPerBar": 4,
+  "beatSeconds": 0.5,
+  "durationSeconds": 2.0,
+  "sampleRate": 48000,
+  "channels": 2,
+  "sampleFrames": 96000,
+  "peakDbfs": -1.939,
+  "rmsDbfs": -17.04,
+  "instruments": {
+    "harpsichord": 6,
+    "pizzicato": 45,
+    "cello": 42,
+    "oboe": 68,
+    "flute": 73
+  },
+  "noteEvents": 21,
+  "notes": [
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 1.0,
+      "seconds": 0.5,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 1.0,
+      "seconds": 0.5,
+      "instrument": "pizzicato",
+      "midi": 57,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 2.0,
+      "seconds": 1.0,
+      "instrument": "cello",
+      "midi": 45,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 2.0,
+      "seconds": 1.0,
+      "instrument": "pizzicato",
+      "midi": 50,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 3.0,
+      "seconds": 1.5,
+      "instrument": "cello",
+      "midi": 38,
+      "durationBeats": 0.66
+    },
+    {
+      "beat": 3.0,
+      "seconds": 1.5,
+      "instrument": "pizzicato",
+      "midi": 54,
+      "durationBeats": 0.3
+    },
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 0.0,
+      "seconds": 0.0,
+      "instrument": "oboe",
+      "midi": 62,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 0.5,
+      "seconds": 0.25,
+      "instrument": "harpsichord",
+      "midi": 66,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 1.5,
+      "seconds": 0.75,
+      "instrument": "harpsichord",
+      "midi": 69,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 1.5,
+      "seconds": 0.75,
+      "instrument": "oboe",
+      "midi": 69,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 2.0,
+      "seconds": 1.0,
+      "instrument": "harpsichord",
+      "midi": 62,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 2.5,
+      "seconds": 1.25,
+      "instrument": "harpsichord",
+      "midi": 66,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 2.5,
+      "seconds": 1.25,
+      "instrument": "oboe",
+      "midi": 66,
+      "durationBeats": 0.34
+    },
+    {
+      "beat": 3.5,
+      "seconds": 1.75,
+      "instrument": "harpsichord",
+      "midi": 69,
+      "durationBeats": 0.36
+    },
+    {
+      "beat": 0.75,
+      "seconds": 0.375,
+      "instrument": "harpsichord",
+      "midi": 50,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 1.25,
+      "seconds": 0.625,
+      "instrument": "harpsichord",
+      "midi": 57,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 2.75,
+      "seconds": 1.375,
+      "instrument": "harpsichord",
+      "midi": 54,
+      "durationBeats": 0.15
+    },
+    {
+      "beat": 3.25,
+      "seconds": 1.625,
+      "instrument": "harpsichord",
+      "midi": 50,
+      "durationBeats": 0.15
+    }
+  ],
+  "beatGridSeconds": [
+    0.0,
+    0.5,
+    1.0,
+    1.5
+  ],
+  "warnings": [
+    "Sample-based chamber sketch, not a live orchestra or a music-generation model. Composition and arrangement are original; the DLS sample bank is locally supplied and not redistributed."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "scenes": [
+    {"sceneId": "hook", "visual": {"background": "studio", "template": "title", "layers": [{"id": "card-in", "contentRef": "hook-card", "unit": "seconds", "x": 0.78, "y": 0.57, "width": 0.74, "tracks": {"x": [{"at": 0, "value": 0.95, "ease": "out"}, {"at": 0.55, "value": 0.5}], "scale": [{"at": 0, "value": 0.72}, {"at": 0.55, "value": 1, "ease": "out"}], "opacity": [{"at": 0, "value": 0}, {"at": 0.24, "value": 1}]}, "beatAccent": 0.08}], "camera": {"fromScale": 1.05, "toScale": 1}, "transition": {"type": "iris", "durationFrames": 14}}},
+    {"sceneId": "three-steps", "visual": {"background": "gradient", "template": "chart", "layers": [{"id": "chart-rise", "contentRef": "steps-chart", "unit": "seconds", "x": 0.5, "y": 0.59, "width": 0.78, "tracks": {"y": [{"at": 0, "value": 0.82}, {"at": 0.65, "value": 0.58, "ease": "out"}], "scale": [{"at": 0, "value": 0.8}, {"at": 0.65, "value": 1, "ease": "out"}]}, "beatAccent": 0.05}], "camera": {"fromScale": 1.04, "toScale": 1}, "transition": {"type": "wipe", "durationFrames": 15}}},
+    {"sceneId": "expand", "visual": {"background": "paper", "template": "closing", "layers": [{"id": "end-card", "contentRef": "final-card", "unit": "beats", "x": 0.5, "y": 0.56, "width": 0.74, "tracks": {"scale": [{"at": 0, "value": 0.92}, {"at": 1, "value": 1, "ease": "out"}], "rotation": [{"at": 0, "value": -2}, {"at": 1, "value": 0, "ease": "smooth"}]}}], "camera": {"fromScale": 1.02, "toScale": 1}, "transition": {"type": "fade", "durationFrames": 16}}}
+  ]
+}

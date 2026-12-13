@@ -1,0 +1,16 @@
+{
+  "preset": "baroque-bright",
+  "bpm": 120,
+  "meter": 4,
+  "key": "D",
+  "mode": "major",
+  "seed": 81557,
+  "instruments": ["harpsichord", "pizzicato", "cello", "oboe", "flute"],
+  "sections": [
+    {"fromBeat": 0, "toBeat": 64, "mood": "bright", "energy": 0.9},
+    {"fromBeat": 64, "toBeat": 72, "mood": "tension", "energy": 0.75},
+    {"fromBeat": 72, "toBeat": 84, "mood": "resolution", "energy": 0.9},
+    {"fromBeat": 84, "toBeat": 100, "mood": "driving", "energy": 1.2},
+    {"fromBeat": 100, "toBeat": 120, "mood": "warm", "energy": 0.75}
+  ]
+}
