@@ -4,15 +4,11 @@
   "private": true,
   "scripts": {
     "studio": "remotion studio src/index.ts",
-    "measure": "node scripts/measure-storyboard.mjs",
-    "tts": "node scripts/generate-tts-edge.mjs",
-    "fit": "node scripts/fit-beats.mjs",
-    "music": "node scripts/generate-music.mjs",
-    "render:story": "node scripts/render-story-segments.mjs",
-    "audio:mix": "node scripts/mix-audio.mjs",
     "skills:install": "node scripts/install-skills.mjs",
     "safe:run": "node scripts/safe-run.mjs",
     "studio:cli": "node studio/cli.mjs",
+    "render:scene": "node studio/cli.mjs render-scene",
+    "assemble": "node studio/cli.mjs assemble",
     "test:studio": "node --test studio/core/*.test.mjs"
   },
   "dependencies": {

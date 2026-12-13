@@ -31,7 +31,9 @@ MVP 默认 15 秒上限、540 像素宽、干声。按真实语音时长选择�
 - src/studio/objects.tsx：text/card/shape/icon/person/bars/arrow 组件库。
 - src/studio/StudioFilm.tsx：项目数据驱动的场景、动画与字幕。
 
-查 studio/catalog.json 复用组件；gallery 查看对象，capabilities 输出实验性动效/程序 3D。3D 尚未作为普通 direction 图层接入；复杂绑定人物、跨镜头叠化、逐字字幕需另行实现和基准。音乐是确定性采样编曲，不是生成式音频模型。影片仍全片渲染，尚无逐镜头缓存；字幕按句估时，不是逐字对齐。
+查 studio/catalog.json 复用组件；gallery 查看对象，capabilities 输出实验性动效/程序 3D。3D 尚未作为普通 direction 图层接入；复杂绑定人物、跨镜头叠化、逐字字幕需另行实现和基准。音乐是确定性采样编曲，不是生成式音频模型。
+
+改单个场景后可用 `node studio/cli.mjs render-scene --project projects/<id>/project.json --scenes=hook` 只重渲该场景，再用 `node studio/cli.mjs assemble --project ...` 拼接、混音并校验；未变化的场景按哈希自动复用。用法与缓存边界见 docs/workflow.md。字幕按句估时，不是逐字对齐。
 
 TTS 按内容与声音参数哈希复用。3D 成本受分辨率、帧数、模型与滤镜影响，先做短段实测。能力边界见 docs/capabilities-research.md；流程见 docs/workflow.md 与 agents/studio/PROTOCOL.md。
 

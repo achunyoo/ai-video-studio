@@ -46,5 +46,19 @@ approve-mvp 记录项目、共享代码和已渲染视频摘要。项目、组�
 
 Three.js 程序 3D 已在 CapabilityLab 独立合成验证，不代表导演 JSON 可以直接写任意 3D。扩展先制作代表性 1–2 秒样段，再决定渲染并发、模型复杂度与输出分辨率。详见 capabilities-research.md。
 
-现阶段整段视频仍会重渲染；已实现的是 TTS 内容缓存、Remotion bundle 缓存和数据复用，未声称已有逐镜头视频增量缓存。字幕是句级长度估时。音乐是确定性的采样编曲，不是大模型音频生成。
+## 按场景增量渲染
+
+改某一个场景后不必整片重渲。先用常规流程走到 `approve-mvp`（`render-scene` 与 `assemble` 与 `build` 同级，要求 MVP 审批），再按场景渲染与拼接：
+
+```powershell
+node studio/cli.mjs render-scene --project projects/<id>/project.json --scenes=hook,mechanism
+node studio/cli.mjs assemble --project projects/<id>/project.json
+```
+
+- `render-scene`：用完整 `StudioFilm` 合成、以 `frameRange` 切出目标场景的帧区间，保证单段画面与整片逐帧一致；静音渲染到 `output/studio/<id>/segments/<sceneId>.mp4`。不传 `--scenes` 表示全部场景。每段按“源码配方哈希 + 该场景画面/字幕（相对本场景的帧时间）/时长/画幅/BPM”计算 key，未变且文件存在则跳过；`--force` 强制重渲。配方（源码）变化会清空旧段。
+- `assemble`：校验每段哈希与源码配方一致后，用 ffmpeg concat 拼接、混入 `mix.wav`，再用 ffprobe 核对帧数/尺寸/时长，写出带 `pipeline: segmented` 的 `render-manifest.json`。
+- 改旁白或任何场景内容会使 `prepare` 阶段重算时间线，进而使受影响场景的 key 失效；只需重渲变化的场景再 `assemble`，音频与视频段解耦。
+- 音频单独变化（如只重新配乐）时运行 `node studio/cli.mjs prepare` 后直接 `assemble`，画面段无需重渲。
+
+字幕是句级长度估时，不是逐字对齐。音乐是确定性的采样编曲，不是大模型音频生成。
 

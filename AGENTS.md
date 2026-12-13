@@ -7,7 +7,7 @@
 1. 参数被包进了另一个字段。需要平铺字段时，模式名必须是字符串，不能把整份 JSON 再套进某一个键。校验失败就停，不要改着键名再送一遍。
 2. 超过大约十秒的命令会转到后台。回读后台任务时，会话号如果被写成小数会直接被拒绝。使用工具返回的真实会话 ID 按文档回读，或把过程写入日志后读取。不要因为进入后台就重复启动。
 3. PowerShell 会先处理引号和竖线。不要在命令行里写复杂正则，也不要写带多层引号的 `node -e`。脚本存成 `scripts/*.mjs`，再执行文件。
-4. Edge 口播的 WebSocket 不关闭时，音频已经写完，Node 也不会退出。`scripts/generate-tts-edge.mjs` 结束时必须关闭连接并 `process.exit`。进度看 `output/tts.log`。
+4. Edge 口播的 WebSocket 不关闭时，音频已经写完，Node 也不会退出。主线 `studio/audio/prepare.mjs` 的 `synthesize` 在 `finally` 中调用 `tts.close()`，不要去掉这一步。旧的分段 TTS 脚本已删除。
 5. `tsc` 退出码 2 表示类型检查发现问题，不是命令没有跑起来。
 
 6. 这台机器上有两套 PowerShell，不能互相替代。当前会话壳是 PowerShell 7.7（`pwsh`）。`powershell.exe` 仍是 Windows 自带的 5.1，路径在 `C:\Windows\System32\WindowsPowerShell\v1.0`，系统代码页是 936（GBK）。可以显式调用 `powershell.exe` 做 5.1 兼容性验证；不要删除或替换它。5.1 读取没有 BOM 的 UTF-8 脚本时会把中文路径解成乱码，`Test-Path` 失败，脚本仍可能正常结束。
