@@ -9,6 +9,7 @@
     "studio:cli": "node studio/cli.mjs",
     "render:scene": "node studio/cli.mjs render-scene",
     "assemble": "node studio/cli.mjs assemble",
+    "tts:check": "node studio/audio/tts.mjs --check",
     "test:studio": "node --test studio/core/*.test.mjs"
   },
   "dependencies": {
@@ -28,7 +29,6 @@
   "devDependencies": {
     "@types/react": "18.3.12",
     "@types/react-dom": "18.3.1",
-    "msedge-tts": "^2.1.1",
     "typescript": "5.6.3"
   }
 }

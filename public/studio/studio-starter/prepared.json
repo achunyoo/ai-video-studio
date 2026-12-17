@@ -1,27 +1,28 @@
 {
   "schemaVersion": 1,
-  "projectHash": "2de75ee1ff0b07e733e10af36e4d2439e45a68f82b596a127a23732e196125b8",
-  "timelineHash": "2872adc0ef4c9fe098312c353234db927d291a1e0a7f50f778928749b4358a42",
+  "stage": "final",
+  "projectHash": "6f004934bafa32922ff9f011e09de6db2be29e816d089a33bff43a13a1b31742",
+  "timelineHash": "2f0673f6e6ae5855e095f1a5f9187e0654dce5a1b4b2d7bd00c0f60433c28d86",
   "assets": {
-    "welcome.mp3": "47638cd93856c84f9e7c5149aa77fb4ae467c057c70caf406f039b09d348d6e0",
-    "library.mp3": "01ea40349f176c2dc834f424332ea1d2a9475cbe4d9f11a9dd9c5e2c220d4d73",
-    "sound.mp3": "0952b2057832e6fc9ccf380d688f59623680a25cf4e7d8447bfc3848d08fe907",
-    "score.wav": "32e5a7bf268bf7fcbe38a9829a821d27b3fe009f9276f786b7ac16a9b9659f3e",
-    "voice.wav": "5a13fe7d2a4e2f4a05a81501c46870b3f430619d963807a595cc376b3f188524",
-    "mix.wav": "c3dbf12d749477f6fc34a92ad7f6cb1d1886462f6e1d5d2b1703d2989b1bd4d5"
+    "hook.wav": "9aeabc79cc08aa3e96eba24f508cea92616adca58fe4ba4f9ff00c9d8dd2ccc5",
+    "three-steps.wav": "692c203bdec78fe7caf060388dc6e50b9bed30562f1b5b51d0052ff2745a92b7",
+    "expand.wav": "7d34565d4e1fe40536787e7ffbf25d16315162f2ccd112582e8c29b313ed7270",
+    "score.wav": "81f0268c381464323c73ee43da9c0cb004b370c15fe9d15e980a20cccbb41149",
+    "voice.wav": "b11eb1185c2fd0b6552e77ce5ce3068064019112999b45b269f4ddf6dd91de7d",
+    "mix.wav": "abe8ba087fd6cec02971c54d09fd1ade29f0f43ae627a175d77d58920bc878a4"
   },
   "loudness": {
-    "input_i": "-17.50",
-    "input_tp": "-1.49",
-    "input_lra": "2.80",
-    "input_thresh": "-27.55",
-    "output_i": "-16.82",
+    "input_i": "-16.29",
+    "input_tp": "-1.50",
+    "input_lra": "2.00",
+    "input_thresh": "-27.00",
+    "output_i": "-16.34",
     "output_tp": "-1.50",
-    "output_lra": "2.10",
-    "output_thresh": "-26.87",
+    "output_lra": "1.80",
+    "output_thresh": "-27.03",
     "normalization_type": "dynamic",
-    "target_offset": "0.82"
+    "target_offset": "0.34"
   },
   "subtitleAlignment": "estimated-phrases",
-  "totalSeconds": 14.466666666666667
+  "totalSeconds": 16.066666666666666
 }

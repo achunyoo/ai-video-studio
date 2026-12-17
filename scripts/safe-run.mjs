@@ -17,7 +17,6 @@ fs.mkdirSync(stateDir, {recursive: true});
 
 const statePath = path.join(stateDir, `${name}.json`);
 const logPath = path.join(stateDir, `${name}.log`);
-const timeoutMs = Number(process.env.SAFE_RUN_TIMEOUT_MS ?? 300000);
 const heartbeatMs = Number(process.env.SAFE_RUN_HEARTBEAT_MS ?? 15000);
 
 const readState = () => {
@@ -46,7 +45,6 @@ writeState({
   command: commandParts,
   startedAt,
   lastHeartbeat: startedAt,
-  timeoutMs,
   log: logPath,
 });
 
@@ -65,13 +63,6 @@ const child = spawn(commandParts[0], commandParts.slice(1), {
   windowsHide: true,
 });
 
-let timedOut = false;
-const timeout = setTimeout(() => {
-  timedOut = true;
-  writeLog(`\n[safe-run:${name}] TIMEOUT after ${timeoutMs}ms; terminating child.\n`);
-  child.kill();
-}, timeoutMs);
-
 const heartbeat = setInterval(() => {
   const now = new Date().toISOString();
   writeState({
@@ -80,7 +71,6 @@ const heartbeat = setInterval(() => {
     command: commandParts,
     startedAt,
     lastHeartbeat: now,
-    timeoutMs,
     log: logPath,
   });
   writeLog(`[safe-run:${name}] heartbeat ${now}\n`);
@@ -89,7 +79,6 @@ const heartbeat = setInterval(() => {
 child.stdout.on('data', (chunk) => writeLog(chunk.toString()));
 child.stderr.on('data', (chunk) => writeLog(chunk.toString()));
 child.on('error', (error) => {
-  clearTimeout(timeout);
   clearInterval(heartbeat);
   const finishedAt = new Date().toISOString();
   writeState({name, status: 'failed', command: commandParts, startedAt, finishedAt, error: String(error), log: logPath});
@@ -99,10 +88,9 @@ child.on('error', (error) => {
 });
 
 child.on('close', (code, signal) => {
-  clearTimeout(timeout);
   clearInterval(heartbeat);
   const finishedAt = new Date().toISOString();
-  const status = code === 0 && !timedOut ? 'completed' : 'failed';
+  const status = code === 0 ? 'completed' : 'failed';
   writeState({
     name,
     status,
@@ -111,7 +99,6 @@ child.on('close', (code, signal) => {
     finishedAt,
     exitCode: code,
     signal,
-    timedOut,
     log: logPath,
   });
   writeLog(`[safe-run:${name}] END status=${status} code=${code} signal=${signal} at ${finishedAt}\n`);

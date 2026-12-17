@@ -3,134 +3,275 @@
   "fps": 30,
   "bpm": 112,
   "meter": 4,
-  "durationInFrames": 434,
-  "totalSeconds": 14.466666666666667,
+  "durationInFrames": 482,
+  "totalSeconds": 16.066666666666666,
   "scenes": [
     {
-      "id": "welcome",
+      "id": "hook",
       "voice": "narrator",
-      "narration": "这里是你的森林视频工作室。",
-      "pauseAfterSeconds": 0.25,
-      "visual": {
-        "template": "dialogue",
-        "background": "forest-day",
-        "cast": [
+      "narration": "先别急着做完整条视频。",
+      "screen": {
+        "headline": "先别做完整条",
+        "subtitle": "用短片段验证方向",
+        "objects": [
           {
-            "id": "bear-gold",
-            "pose": "wave"
+            "id": "hook-card",
+            "type": "card",
+            "text": "先验证，再扩展",
+            "value": "15 秒 MVP",
+            "fill": "#fff3dc",
+            "color": "#183333"
+          }
+        ]
+      },
+      "visual": {
+        "background": "studio",
+        "template": "title",
+        "layers": [
+          {
+            "id": "card-in",
+            "contentRef": "hook-card",
+            "unit": "seconds",
+            "x": 0.78,
+            "y": 0.57,
+            "width": 0.74,
+            "tracks": {
+              "x": [
+                {
+                  "at": 0,
+                  "value": 0.95,
+                  "ease": "out"
+                },
+                {
+                  "at": 0.55,
+                  "value": 0.5
+                }
+              ],
+              "scale": [
+                {
+                  "at": 0,
+                  "value": 0.72
+                },
+                {
+                  "at": 0.55,
+                  "value": 1,
+                  "ease": "out"
+                }
+              ],
+              "opacity": [
+                {
+                  "at": 0,
+                  "value": 0
+                },
+                {
+                  "at": 0.24,
+                  "value": 1
+                }
+              ]
+            },
+            "beatAccent": 0.08
           }
         ],
-        "title": "一套流程，反复创作",
-        "subtitle": "欢迎来到森林工作室",
+        "camera": {
+          "fromScale": 1.05,
+          "toScale": 1
+        },
         "transition": {
-          "type": "fade",
-          "durationFrames": 10
+          "type": "iris",
+          "durationFrames": 14
         }
       },
       "index": 0,
       "startFrame": 0,
-      "durationInFrames": 96,
-      "speechSeconds": 2.424,
-      "speechFile": "studio/studio-starter/welcome.mp3",
+      "durationInFrames": 80,
+      "speechSeconds": 2.478292,
+      "speechFile": "studio/studio-starter/hook.wav",
       "alignment": "estimated-phrases",
       "captions": [
         {
-          "text": "这里是你的森林视频工作室。",
+          "text": "先别急着做完整条视频。",
           "startFrame": 0,
-          "endFrame": 73
+          "endFrame": 75
         }
       ]
     },
     {
-      "id": "library",
-      "voice": "bear",
-      "narration": "角色、场景和镜头，都可以成为自己的素材库。",
-      "pauseAfterSeconds": 0.3,
-      "subtitles": [
-        "角色、场景和镜头",
-        "都能成为自己的素材库"
-      ],
+      "id": "three-steps",
+      "voice": "narrator",
+      "narration": "先把观点和口播写清楚，再让导演模块安排画面如何出现和移动。",
+      "screen": {
+        "headline": "内容与画面，分开规划",
+        "subtitle": "观点先定 · 镜头再排",
+        "objects": [
+          {
+            "id": "steps-chart",
+            "type": "bars",
+            "values": [
+              48,
+              76,
+              100
+            ],
+            "labels": [
+              "观点",
+              "口播",
+              "镜头"
+            ],
+            "fill": "#f0b550",
+            "color": "#fff3dc"
+          }
+        ]
+      },
       "visual": {
-        "template": "flow",
-        "background": "forest-night",
-        "cast": [
+        "background": "gradient",
+        "template": "chart",
+        "layers": [
           {
-            "id": "bear-gold",
-            "pose": "point"
-          },
-          {
-            "id": "worker",
-            "pose": "wave"
+            "id": "chart-rise",
+            "contentRef": "steps-chart",
+            "unit": "seconds",
+            "x": 0.5,
+            "y": 0.59,
+            "width": 0.78,
+            "tracks": {
+              "y": [
+                {
+                  "at": 0,
+                  "value": 0.82
+                },
+                {
+                  "at": 0.65,
+                  "value": 0.58,
+                  "ease": "out"
+                }
+              ],
+              "scale": [
+                {
+                  "at": 0,
+                  "value": 0.8
+                },
+                {
+                  "at": 0.65,
+                  "value": 1,
+                  "ease": "out"
+                }
+              ]
+            },
+            "beatAccent": 0.05
           }
         ],
-        "title": "你的角色与场景库",
-        "subtitle": "矢量组件，逐步积累",
+        "camera": {
+          "fromScale": 1.04,
+          "toScale": 1
+        },
         "transition": {
           "type": "wipe",
-          "durationFrames": 12
+          "durationFrames": 15
         }
       },
       "index": 1,
-      "startFrame": 96,
-      "durationInFrames": 161,
-      "speechSeconds": 4.536,
-      "speechFile": "studio/studio-starter/library.mp3",
+      "startFrame": 80,
+      "durationInFrames": 193,
+      "speechSeconds": 5.96125,
+      "speechFile": "studio/studio-starter/three-steps.wav",
       "alignment": "estimated-phrases",
       "captions": [
         {
-          "text": "角色、场景和镜头",
-          "startFrame": 96,
-          "endFrame": 156
+          "text": "先把观点和口播写清楚，",
+          "startFrame": 80,
+          "endFrame": 147
         },
         {
-          "text": "都能成为自己的素材库",
-          "startFrame": 156,
-          "endFrame": 233
+          "text": "再让导演模块安排画面如何出现和移动。",
+          "startFrame": 147,
+          "endFrame": 259
         }
       ]
     },
     {
-      "id": "sound",
+      "id": "expand",
       "voice": "narrator",
-      "narration": "配音、字幕和古典配乐，跟着同一条时间轴准确同步。",
-      "pauseAfterSeconds": 0.7,
-      "visual": {
-        "template": "closing",
-        "background": "paper",
-        "cast": [
+      "narration": "确认前十五秒有效，再接着生成后面的内容，最后才做精修和正式输出。",
+      "screen": {
+        "headline": "满意后，再扩成完整视频",
+        "subtitle": "TTS 实测 · 节拍对齐 · 逐段渲染",
+        "objects": [
           {
-            "id": "bear-russet",
-            "pose": "hold"
+            "id": "final-card",
+            "type": "card",
+            "text": "先做对方向",
+            "value": "然后再精修",
+            "fill": "#fff3dc",
+            "color": "#183333"
+          }
+        ]
+      },
+      "visual": {
+        "background": "paper",
+        "template": "closing",
+        "layers": [
+          {
+            "id": "end-card",
+            "contentRef": "final-card",
+            "unit": "beats",
+            "x": 0.5,
+            "y": 0.56,
+            "width": 0.74,
+            "tracks": {
+              "scale": [
+                {
+                  "at": 0,
+                  "value": 0.92
+                },
+                {
+                  "at": 1,
+                  "value": 1,
+                  "ease": "out"
+                }
+              ],
+              "rotation": [
+                {
+                  "at": 0,
+                  "value": -2
+                },
+                {
+                  "at": 1,
+                  "value": 0,
+                  "ease": "smooth"
+                }
+              ]
+            }
           }
         ],
-        "title": "声音与画面，同步呼吸",
-        "subtitle": "配音 · 字幕 · 节拍 · 运镜",
+        "camera": {
+          "fromScale": 1.02,
+          "toScale": 1
+        },
         "transition": {
           "type": "fade",
-          "durationFrames": 12
+          "durationFrames": 16
         }
       },
       "index": 2,
-      "startFrame": 257,
-      "durationInFrames": 177,
-      "speechSeconds": 4.92,
-      "speechFile": "studio/studio-starter/sound.mp3",
+      "startFrame": 273,
+      "durationInFrames": 209,
+      "speechSeconds": 6.631083,
+      "speechFile": "studio/studio-starter/expand.wav",
       "alignment": "estimated-phrases",
       "captions": [
         {
-          "text": "配音、",
-          "startFrame": 257,
-          "endFrame": 275
+          "text": "确认前十五秒有效，",
+          "startFrame": 273,
+          "endFrame": 328
         },
         {
-          "text": "字幕和古典配乐，",
-          "startFrame": 275,
-          "endFrame": 324
+          "text": "再接着生成后面的内容，",
+          "startFrame": 328,
+          "endFrame": 397
         },
         {
-          "text": "跟着同一条时间轴准确同步。",
-          "startFrame": 324,
-          "endFrame": 405
+          "text": "最后才做精修和正式输出。",
+          "startFrame": 397,
+          "endFrame": 472
         }
       ]
     }

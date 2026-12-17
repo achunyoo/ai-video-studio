@@ -1,17 +1,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {MsEdgeTTS,OUTPUT_FORMAT} from 'msedge-tts';
 import {hash,writeJson,readJson,root} from '../core/project.mjs';
 import {run,seconds,ffmpeg,audioTool,python} from '../core/runtime.mjs';
 import {buildTimeline,srt} from '../core/timeline.mjs';
-const xml=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
-async function synthesize(text,voice,file){
- let error;for(let attempt=0;attempt<3;attempt++){const tts=new MsEdgeTTS({connectionTimeoutMs:12000,synthesisTimeoutMs:25000});try{await tts.setMetadata(voice.name,OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);const {audioStream}=tts.toStream(xml(text),{rate:voice.rate||'+0%',pitch:voice.pitch||'+0Hz'});const chunks=[];await new Promise((resolve,reject)=>{audioStream.on('data',c=>chunks.push(c));audioStream.once('close',resolve);audioStream.once('error',reject);});const data=Buffer.concat(chunks);if(data.length<600)throw new Error('TTS returned incomplete speech');fs.writeFileSync(file,data);seconds(file);return;}catch(e){error=e;}finally{tts.close();}}throw error;
-}
+import {synthesize,cacheName} from './tts.mjs';
 export async function prepare(ctx,{mvp=false}={}){
  const {data:p,assetDir,outputDir,projectDir,projectHash}=ctx;fs.mkdirSync(assetDir,{recursive:true});fs.mkdirSync(outputDir,{recursive:true});const cache=path.join(root,'output/cache/tts');fs.mkdirSync(cache,{recursive:true});const speech=[];
  const selected=[];let timeline;
- for(const scene of p.scenes){const voice=p.voices[scene.voice];let file;if(scene.speechFile){file=path.resolve(projectDir,scene.speechFile);}else{file=path.join(cache,hash({text:scene.narration,voice,engine:'edge-v1'})+'.mp3');if(!fs.existsSync(file))await synthesize(scene.narration,voice,file);}
+ for(const scene of p.scenes){const voice=p.voices[scene.voice];let file;if(scene.speechFile){file=path.resolve(projectDir,scene.speechFile);}else{file=path.join(cache,cacheName(scene.narration,voice));if(!fs.existsSync(file))await synthesize(scene.narration,voice,file);}
  const measured={id:scene.id,seconds:seconds(file),assetFile:'studio/'+p.id+'/'+scene.id+path.extname(file)};
  const candidate=buildTimeline({...p,video:{...p.video,durationSeconds:mvp?undefined:p.video.durationSeconds},scenes:[...selected,scene]},[...speech,measured]);
  if(mvp&&candidate.totalSeconds>p.mvp.seconds){if(!selected.length)throw new Error('First scene exceeds MVP budget; shorten its narration or increase mvp.seconds. Speech was not cropped.');break;}

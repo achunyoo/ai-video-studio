@@ -21,7 +21,7 @@ flowchart LR
 | content.json | 简报、口播、配音、屏幕标题、对象内容及图表数据 |
 | direction.json | 通过 sceneId/contentRef 引用内容；背景、布局、分层、关键帧、相机、转场 |
 | studio/core | 模块合并、结构校验、审稿确认摘要、时间线、节拍 |
-| studio/audio | TTS 缓存、音频导入、配乐引擎、混音 |
+| studio/audio | 百炼 TTS（`tts.mjs`，qwen-audio-3.1-tts-next）缓存、音频导入、配乐引擎、混音 |
 | src/studio/objects.tsx | 可复用对象注册表；新增组件只在共享位置实现 |
 | src/studio/StudioFilm.tsx | 根据项目数据渲染；不包含题材口播 |
 | studio/cli.mjs | 阶段编排、渲染与媒体规格检查 |
