@@ -10,8 +10,8 @@
 4. 口播改用百炼 TTS（`studio/audio/tts.mjs`，模型 `qwen-audio-3.1-tts-next`），不再用 Edge TTS 的 WebSocket；旧 `msedge-tts` 依赖与分段脚本已删除。调用前必须设 `DASHSCOPE_API_KEY` 与 `QWEN_TTS_WORKSPACE_ID`，用 `npm run tts:check` 自检。voice 的 `prompt` 字段描述音色/情绪，`rate` 兼容旧的百分比写法并自动转成浮点倍率。
 5. `tsc` 退出码 2 表示类型检查发现问题，不是命令没有跑起来。
 
-6. 这台机器上有两套 PowerShell，不能互相替代。当前会话壳是 PowerShell 7.7（`pwsh`）。`powershell.exe` 仍是 Windows 自带的 5.1，路径在 `C:\Windows\System32\WindowsPowerShell\v1.0`，系统代码页是 936（GBK）。可以显式调用 `powershell.exe` 做 5.1 兼容性验证；不要删除或替换它。5.1 读取没有 BOM 的 UTF-8 脚本时会把中文路径解成乱码，`Test-Path` 失败，脚本仍可能正常结束。
-7. 命令文本会先被 PowerShell 7 解析。反引号会被吃掉，双引号里的 `$变量` 会先展开。`node -e`、`rg` 的正则、嵌套引号都不要写在命令行里。
+6. 先用 `$PSVersionTable.PSVersion` 探测实际引擎，不按客户端名假设 5.1 或 7。`powershell.exe` 仍是 Windows 自带的 5.1，不要删除或替换。通用脚本保持 5.1/7 兼容；5.1 读取无 BOM 的中文 UTF-8 脚本可能解码错误，含中文的 `.ps1` 必须保存为 UTF-8 with BOM。
+7. 命令文本先由实际 PowerShell 引擎解析。反引号和双引号里的 `$变量` 会被处理。复杂 JS、正则和嵌套引号写成文件后执行。
 
 ## 做法
 

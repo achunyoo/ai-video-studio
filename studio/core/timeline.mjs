@@ -10,10 +10,10 @@ export function buildTimeline(project,speech){
   const durationInFrames=cursor-startFrame;
  const phrases=(scene.subtitles??scene.narration.match(/[^，。！？；、：,.!?;:\n]+[，。！？；、：,.!?;:]*/gu)??[scene.narration]).map(s=>s.trim()).filter(Boolean);
  if(!phrases.length||spoken<phrases.length)throw new Error('Speech too short to allocate subtitle cues '+scene.id);
-  if(phrases.length>spoken)throw new Error('Too many subtitle cues for speech '+scene.id);
   const lengths=phrases.map(s=>Array.from(s).length),sum=lengths.reduce((a,b)=>a+b,0);
-  let consumed=0;
-  const captions=phrases.map((text,i)=>{const start=startFrame+Math.floor(consumed/sum*spoken);consumed+=lengths[i];return {text,startFrame:start,endFrame:i===phrases.length-1?startFrame+spoken:startFrame+Math.floor(consumed/sum*spoken)};});
+  let consumed=0,previous=startFrame;
+  const remaining=spoken-phrases.length;
+  const captions=phrases.map((text,i)=>{consumed+=lengths[i];const endFrame=startFrame+i+1+Math.floor(consumed/sum*remaining);const cue={text,startFrame:previous,endFrame};previous=endFrame;return cue;});
   return {...scene,index,startFrame,durationInFrames,speechSeconds:audio.seconds,speechFile:audio.assetFile,alignment:'estimated-phrases',captions};
  });
  const target=project.video.durationSeconds===undefined?cursor:Math.round(project.video.durationSeconds*fps);

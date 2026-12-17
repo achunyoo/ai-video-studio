@@ -18,7 +18,7 @@
 {
   "schemaVersion": 1,
   "brief": {"audience": "谁在看", "coreQuestion": "解决什么", "takeaway": "记住什么", "angle": "叙事顺序", "tone": "语气", "hook": "开头"},
-  "voices": {"narrator": {"name": "narrator", "prompt": "一位沉稳专业的男性解说员，语速适中，语气自然清晰", "rate": "+0%"}},
+  "voices": {"narrator": {"prompt": "一位沉稳专业的男性解说员，语速适中，语气自然清晰", "rate": 1}},
   "scenes": [{"id": "hook", "voice": "narrator", "narration": "用户要审核的完整口播。", "screen": {"headline": "准确标题", "subtitle": "辅助解释", "objects": [{"id": "point", "type": "card", "text": "卡片标题", "value": "卡片内容"}]}}]
 }
 ```

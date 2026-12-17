@@ -176,10 +176,20 @@ def render(plan, duration, output, bank_path=None):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--plan',type=Path,required=True);p.add_argument('--duration',type=float,required=True);p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--plan',type=Path,required=True);p.add_argument('--duration',type=float,required=True);p.add_argument('--output',type=Path);p.add_argument('--check',action='store_true')
     args=p.parse_args()
     try:
         plan=json.loads(args.plan.read_text(encoding='utf-8-sig'))
+        if args.check:
+            plan=validate_plan(plan,args.duration)
+            bank_path=discover_bank();bank=Bank(bank_path)
+            for name in plan['instruments']:
+                if CATALOG['instruments'][name]['program'] not in bank.instruments:
+                    raise ValueError('DLS bank is missing selected instrument: '+name)
+            print(json.dumps({'plan':plan,'sampleBankHash':hashlib.sha256(bank_path.read_bytes()).hexdigest()},ensure_ascii=False))
+            return 0
+        if not args.output:
+            raise ValueError('--output is required for audio generation')
         manifest=render(plan,args.duration,args.output)
         print(json.dumps({k:manifest[k] for k in ['bpm','meter','durationSeconds','sampleRate','peakDbfs','noteEvents']},ensure_ascii=False))
     except (ValueError,KeyError,TypeError,FileNotFoundError) as e:

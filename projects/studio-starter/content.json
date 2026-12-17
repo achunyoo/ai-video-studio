@@ -10,9 +10,7 @@
   },
   "voices": {
     "narrator": {
-      "name": "zh-CN-YunyangNeural",
-      "rate": "+4%",
-      "pitch": "+0Hz",
+      "rate": 1,
       "prompt": "一位沉稳专业的男性解说员，语速适中，语气自然清晰"
     }
   },

@@ -19,18 +19,18 @@ class MusicTests(unittest.TestCase):
 
     def test_every_preset_sample(self):
         bank=discover_bank()
-        output=Path(__file__).resolve().parent/'samples'
-        output.mkdir(exist_ok=True)
-        for preset in CATALOG['presets']:
-            with self.subTest(preset=preset):
-                folder=output/preset
-                manifest=render({'preset':preset},2,folder,bank)
-                rate,pcm=wavfile.read(folder/'score.wav')
-                self.assertEqual(rate,48000);self.assertEqual(pcm.shape,(96000,2))
-                self.assertGreater(float(np.sqrt(np.mean(pcm.astype(np.float64)**2))),50)
-                self.assertLessEqual(int(np.max(np.abs(pcm.astype(np.int32)))),26215)
-                self.assertGreater(manifest['noteEvents'],0)
-                self.assertEqual(manifest['plan']['meter'],3 if preset=='chamber-waltz' else 4)
+        with tempfile.TemporaryDirectory() as temp:
+            output=Path(temp)
+            for preset in CATALOG['presets']:
+                with self.subTest(preset=preset):
+                    folder=output/preset
+                    manifest=render({'preset':preset},2,folder,bank)
+                    rate,pcm=wavfile.read(folder/'score.wav')
+                    self.assertEqual(rate,48000);self.assertEqual(pcm.shape,(96000,2))
+                    self.assertGreater(float(np.sqrt(np.mean(pcm.astype(np.float64)**2))),50)
+                    self.assertLessEqual(int(np.max(np.abs(pcm.astype(np.int32)))),26215)
+                    self.assertGreater(manifest['noteEvents'],0)
+                    self.assertEqual(manifest['plan']['meter'],3 if preset=='chamber-waltz' else 4)
 
     def test_repeatability_and_instrument_override(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -4,7 +4,7 @@ Source: `remotion-dev/skills` v4.0.549 — `remotion-markup` and `remotion-rende
 
 ## 1. Animate with `interpolate()`, never CSS animation
 
-CSS `transition`, `animation`, `@keyframes` and Tailwind animation classes do not render frame-by-frame in Remotion — they must be refactored to `interpolate(frame, [from, to], [outFrom, outTo], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})`. Use `Easing.bezier()` / `Easing.spring()` for curves. Verified: current `src/` contains no CSS animation; keep it that way.
+CSS `transition`, `animation`, `@keyframes` and Tailwind animation classes do not provide deterministic frame rendering. Use `interpolate()` or pure frame-based sampling (`sample`, deterministic easing/math); never wall-clock time, unseeded randomness or browser animation timers. Preserve neighboring-keyframe dependencies for incremental hashes.
 
 ## 2. Keep `useCurrentFrame()` in the smallest component
 
@@ -20,7 +20,7 @@ Prefer `style={{scale: interpolate(...)}}` over `style={{transform: \`scale(${x}
 
 ## 5. Always pass a composition ID when rendering
 
-`npx remotion render [composition-id] out/video.mp4` — without the ID Remotion shows an interactive picker or fails in a non-interactive terminal. List IDs with `npx remotion compositions`. Use Remotion's bundled browser; do not set `--browser-executable` / `chromeMode` unless the user explicitly asks for a different browser.
+`npx remotion render [composition-id] out/video.mp4` — without the ID Remotion shows an interactive picker or fails in a non-interactive terminal. The project CLI and remotion.config share `studio/core/settings.mjs`: explicit `REMOTION_CHROME`, then installed Chrome/Edge discovery. An invalid explicit path fails. Keep browser selection consistent and use the project CLI for pipeline renders.
 
 ## Scope note
 

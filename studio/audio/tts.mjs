@@ -16,7 +16,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {hash} from '../core/project.mjs';
+import {hash,root} from '../core/project.mjs';
+import {temporaryFile,withLock} from '../core/io.mjs';
+import {probe,taskSignal} from '../core/runtime.mjs';
 
 const selfDir = path.dirname(fileURLToPath(import.meta.url));
 const ENV = process.env;
@@ -61,27 +63,32 @@ const timeoutMs = () => {
 };
 const debug = () => ENV.QWEN_TTS_DEBUG === '1';
 
-export function ttsConfig() {
-  const apiKey = ENV.DASHSCOPE_API_KEY;
-  const workspaceId = ENV.QWEN_TTS_WORKSPACE_ID;
+export function ttsCacheConfig(env = ENV) {
+  const format = env.QWEN_TTS_FORMAT || 'wav';
+  if (!['wav', 'mp3'].includes(format)) throw new Error('QWEN_TTS_FORMAT must be wav or mp3; raw PCM is not a supported media container');
+  const sampleRate = Number(env.QWEN_TTS_SAMPLE_RATE || 24000);
+  const channels = Number(env.QWEN_TTS_CHANNELS || 1);
+  if (!Number.isInteger(sampleRate) || sampleRate < 8000 || sampleRate > 192000) throw new Error('Invalid QWEN_TTS_SAMPLE_RATE');
+  if (![1,2].includes(channels)) throw new Error('Invalid QWEN_TTS_CHANNELS');
+  return {model:env.QWEN_TTS_MODEL || 'qwen-audio-3.1-tts-next',format,sampleRate,channels};
+}
+
+export function ttsConfig(env = ENV) {
+  const apiKey = env.DASHSCOPE_API_KEY;
+  const workspaceId = env.QWEN_TTS_WORKSPACE_ID;
   const missing = [];
   if (!apiKey) missing.push('DASHSCOPE_API_KEY');
   if (!workspaceId) missing.push('QWEN_TTS_WORKSPACE_ID');
   if (missing.length) {
-    throw new Error('缺少环境变量: ' + missing.join(', ') + '（见 studio/audio/tts.mjs 顶部说明）');
+    throw new Error('首次合成缺少环境变量: ' + missing.join(', ') + '（见 .env.example；有效缓存命中无需密钥）');
   }
-  const region = ENV.QWEN_TTS_REGION || 'cn-beijing';
+  const region = env.QWEN_TTS_REGION || 'cn-beijing';
   const host = REGION_HOST[region];
   if (!host) throw new Error('未知 QWEN_TTS_REGION: ' + region);
-  const format = ENV.QWEN_TTS_FORMAT || 'wav';
-  if (!['wav', 'mp3', 'pcm'].includes(format)) throw new Error('不支持的输出格式: ' + format);
   return {
     apiKey,
     endpoint: `https://${workspaceId}.${host}/api/v1/services/audio/tts/SpeechSynthesizer`,
-    model: ENV.QWEN_TTS_MODEL || 'qwen-audio-3.1-tts-next',
-    format,
-    sampleRate: Number(ENV.QWEN_TTS_SAMPLE_RATE) || 24000,
-    channels: Number(ENV.QWEN_TTS_CHANNELS) || 1,
+    ...ttsCacheConfig(env),
   };
 }
 
@@ -89,6 +96,7 @@ export function ttsConfig() {
 export function normalizeRate(value) {
   if (value === undefined || value === null || value === '') return 1;
   if (typeof value === 'number') {
+    if (!Number.isFinite(value)) throw new Error('Voice rate must be finite');
     return Math.min(2, Math.max(0.5, value));
   }
   const m = String(value).trim().match(/^([+-]?)(\d+(?:\.\d+)?)\s*%$/);
@@ -121,18 +129,19 @@ export function buildTextPrompt(text, voice) {
   return `${voicePrompt(voice)}：“${text}”`;
 }
 
-export function cacheName(text, voice) {
-  const cfg = ttsConfig();
+export function cacheName(text, voice, env = ENV) {
+  const cfg = ttsCacheConfig(env);
   return hash({ text, voice, engine: ENGINE, model: cfg.model, format: cfg.format, sampleRate: cfg.sampleRate, channels: cfg.channels }) + '.' + cfg.format;
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-async function fetchWithTimeout(url, options, ms) {
+export async function fetchWithTimeout(url, options, ms, consume, fetcher = fetch) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), ms);
   try {
-    return await fetch(url, { ...options, signal: ctrl.signal });
+    const response = await fetcher(url, { ...options, signal: AbortSignal.any([ctrl.signal,taskSignal]) });
+    return await consume(response);
   } finally {
     clearTimeout(timer);
   }
@@ -150,21 +159,19 @@ async function requestAudio(cfg, textPrompt, rate) {
       seed: 42,
     },
   };
-  if (debug()) console.error('[qwen-tts] POST', cfg.endpoint, 'model=' + cfg.model, 'chars=' + textPrompt.length);
+  if (debug()) console.error('[qwen-tts] POST model=' + cfg.model, 'chars=' + textPrompt.length);
 
   let lastErr;
   for (let attempt = 1; attempt <= retries() + 1; attempt += 1) {
     try {
-      const res = await fetchWithTimeout(cfg.endpoint, {
+      const {res,raw} = await fetchWithTimeout(cfg.endpoint, {
         method: 'POST',
         headers: {
           Authorization: 'Bearer ' + cfg.apiKey,
           'Content-Type': 'application/json; charset=utf-8',
         },
         body: JSON.stringify(body),
-      }, timeoutMs());
-
-      const raw = await res.text();
+      }, timeoutMs(), async res => ({res,raw:await res.text()}));
       let data;
       try { data = JSON.parse(raw); } catch { data = null; }
 
@@ -177,7 +184,7 @@ async function requestAudio(cfg, textPrompt, rate) {
         lastErr = err;
       } else {
         if (!data || !data.output || !data.output.audio || !data.output.audio.url) {
-          const err = new Error('百炼 TTS 响应缺少 output.audio.url: ' + raw.slice(0, 300));
+          const err = new Error('百炼 TTS 响应缺少 output.audio.url');
           lastErr = err;
         } else {
           return data.output.audio.url;
@@ -196,25 +203,51 @@ async function requestAudio(cfg, textPrompt, rate) {
   throw lastErr || new Error('百炼 TTS 请求失败');
 }
 
-async function downloadAudio(url, file) {
-  const res = await fetchWithTimeout(url, {}, 60000);
-  if (!res.ok) throw new Error('下载音频失败 HTTP ' + res.status);
-  const buf = Buffer.from(await res.arrayBuffer());
-  if (buf.length < 600) throw new Error('音频文件过小: ' + buf.length + ' bytes');
-  const tmp = file + '.part';
-  fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(tmp, buf);
-  fs.renameSync(tmp, file);
-  return buf.length;
+export function validateAudio(file, cfg) {
+  const info=probe(file), audio=info.streams.find(s=>s.codec_type==='audio');
+  const duration=Number(info.format.duration);
+  if(!audio||!Number.isFinite(duration)||duration<=0)throw new Error('Invalid cached audio: '+file);
+  if(cfg && (Number(audio.sample_rate)!==cfg.sampleRate||audio.channels!==cfg.channels))throw new Error('TTS sample rate/channels do not match requested format');
+  if(cfg && (cfg.format==='wav'?!audio.codec_name.startsWith('pcm_'):audio.codec_name!=='mp3'))throw new Error('TTS audio codec does not match requested format');
+  return duration;
+}
+
+async function downloadAudio(url, file, cfg) {
+  let last;
+  for(let attempt=0;attempt<=retries();attempt++){
+    const tmp=temporaryFile(file);
+    try {
+      const buf=await fetchWithTimeout(url,{},60000,async res=>{
+        if(!res.ok)throw new Error('下载音频失败 HTTP '+res.status);
+        return Buffer.from(await res.arrayBuffer());
+      });
+      fs.mkdirSync(path.dirname(file),{recursive:true});
+      fs.writeFileSync(tmp,buf);
+      validateAudio(tmp,cfg);
+      fs.renameSync(tmp,file);
+      return buf.length;
+    }catch(error){last=error;if(attempt<retries())await sleep(800*(attempt+1));}
+    finally{fs.rmSync(tmp,{force:true});}
+  }
+  throw last;
 }
 
 // 合成单段到指定文件；带重试、原子落盘。
+const inFlight=new Map();
 export async function synthesize(text, voice, file) {
+  const key=path.resolve(file);
+  if(inFlight.has(key))return inFlight.get(key);
+  const task=withLock(key+'.lock',()=>synthesizeOnce(text,voice,key));
+  inFlight.set(key,task);
+  try{return await task;}finally{inFlight.delete(key);}
+}
+async function synthesizeOnce(text, voice, file) {
+  if(fs.existsSync(file)) {validateAudio(file,ttsCacheConfig());return {file,cached:true};}
   const cfg = ttsConfig();
   const rate = normalizeRate(voice && voice.rate);
   const prompt = buildTextPrompt(text, voice);
   const url = await requestAudio(cfg, prompt, rate);
-  const size = await downloadAudio(url, file);
+  const size = await downloadAudio(url, file, cfg);
   if (debug()) console.error('[qwen-tts] saved', file, size + 'B');
   return { file, size, rate, prompt };
 }
@@ -222,8 +255,8 @@ export async function synthesize(text, voice, file) {
 // 自检：检查配置并发一段最短语音，产物写到 --out 指定位置（默认临时目录）。
 export async function selfCheck(outFile) {
   const cfg = ttsConfig();
-  const target = outFile || path.join(selfDir, 'output', 'tts-selfcheck.' + cfg.format);
-  const voice = { name: 'zh-CN-XiaoxiaoNeural', prompt: '一位女性用清晰自然的语气说', rate: 1 };
+  const target = outFile || path.join(root, 'output', 'tts-selfcheck.' + cfg.format);
+  const voice = { prompt: '一位女性用清晰自然的语气说', rate: 1 };
   const result = await synthesize('你好，这是语音合成自检。', voice, target);
   return { endpoint: cfg.endpoint, model: cfg.model, ...result };
 }

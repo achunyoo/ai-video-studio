@@ -1,4 +1,6 @@
-# Skill and agent protocol audit — 2026-12-12
+# Skill and agent protocol audit — 2026-12-12（历史）
+
+> 以下为历史盘点；当前状态见文末的 2026-12-17 补充审计。
 
 ## Findings
 
@@ -19,3 +21,12 @@ Updated `agents/studio/PROTOCOL.md`, `VECTOR-PROTOCOL.md`, `prompt-writer.md`, `
 The skill-creator `quick_validate.py` passed both the repository source and installed copy. Its first run found PyYAML missing from the host Python; PyYAML was installed into ignored `output/skill-validation-deps` solely for validation, without changing project dependencies or global Python packages. The installer was run successfully and reported the actual target `C:\Users\81557\.codex\skills\vector-video-studio`.
 
 This report audits the listed studio agent protocol and repository skill installer. The previously requested four image-generation/design skills were moved out of the discovered skills folder to `C:\Users\81557\.codex\removed-skills\2026-12-12-image-cleanup`; the vector-video-studio skill is installed at `C:\Users\81557\.codex\skills\vector-video-studio`. Other independent third-party skills were not removed or declared compatible.
+
+## 2026-12-17 补充审计
+
+- `media-use`、`cinetic` 已移出；保留提炼的导演原则。本轮采用 A 策略：现存 vendored 目录作为独立参考保留，不自动加载、不移动；使用 `npm.cmd run skills:list` 查看实际清单与哈希，不手写固定目录数量。
+- `skills-lock.json` 的 `skillPath` 保留来源路径语义，`vendoredPath` 表示仓库内真实文件；审计检查真实路径存在性。
+- `scripts/install-skills.mjs` 复制整个 vector-video-studio 技能目录，包含 references。变更后运行 `npm.cmd run skills:install`，再运行 `skills:list` 检查安装副本逐文件一致。
+- 当前 CLI 命令以 `node studio/cli.mjs --help` 为准，包含 `review-script / approve-script / mvp / approve-mvp` 四个人工阶段和 `export`。先审剧本，再渲染 MVP，用户明确批准后正式制作；测试批准仅用于隔离夹具。
+- `safe-run` 脚本及 npm 入口按用户要求删除；直接调用 CLI，阶段缓存、分段检查点和运行日志均由引擎负责。
+- starter 的受控生成音频保留为历史样例；新项目的阶段资产位于 `public/studio/<id>/{mvp,final}/` 并忽略提交。自检音频写入 `output/`，不写 public 或源码目录。

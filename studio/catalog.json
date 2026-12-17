@@ -40,9 +40,11 @@
     "iris"
   ],
   "voices": {
-    "edge": "Network Edge Neural TTS with hashed cache",
+    "qwen": "Bailian Qwen prompt-driven TTS with verified offline cache",
     "file": "Imported recording with matching transcript"
   },
+  "personActions": ["idle", "walk", "point", "react"],
+  "layerChannels": ["enterSeconds", "exitSeconds"],
   "musicPresets": [
     "baroque-bright",
     "chamber-waltz",
