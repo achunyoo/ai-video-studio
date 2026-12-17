@@ -12,8 +12,8 @@ audio.write('RIFF');audio.writeUInt32LE(audio.length-8,4);audio.write('WAVEfmt '
 for(let i=0;i<samples;i++)audio.writeInt16LE(Math.round(Math.sin(i*2*Math.PI*220/rate)*2800),44+i*2);
 fs.writeFileSync(path.join(directory,'fixture.wav'),audio);
 writeJson(project,{schemaVersion:1,id:'pipeline-smoke-fixture',title:'Isolated pipeline validation',video:{fps:30,width:360,height:640},mvp:{width:360,seconds:5},music:{preset:'piano-minimal',bpm:113,meter:4},voices:{n:{prompt:'清晰自然',rate:1}},scenes:[
- {id:'first',voice:'n',narration:'本地测试音频。',speechTranscript:'本地测试音频。',speechFile:'fixture.wav',screen:{headline:'Pipeline fixture',objects:[{id:'chart',type:'bars',values:[20,50,80],labels:['A','B','C']}]},visual:{background:'studio',template:'chart',layers:[{id:'chart',contentRef:'chart',x:.5,y:.58,width:.75,tracks:{scale:[{at:0,value:.85},{at:1,value:1}]}}]}},
- {id:'second',voice:'n',narration:'验证拼接与字幕。',speechTranscript:'验证拼接与字幕。',speechFile:'fixture.wav',screen:{headline:'30 fps',objects:[{id:'card',type:'card',text:'Incremental render',value:'Verified'}]},visual:{background:'paper',template:'closing',camera:{fromScale:1,toScale:1.03}}},
+ {id:'first',voice:'n',narration:'本地测试音频。',speechTranscript:'本地测试音频。',speechFile:'fixture.wav',screen:{headline:'Pipeline fixture',objects:[{id:'chart',type:'bars',values:[20,50,80],labels:['A','B','C']}]},visual:{background:'studio',template:'layers',layers:[{id:'chart',contentRef:'chart',x:.5,y:.58,width:.75,tracks:{scale:[{at:0,value:.85},{at:1,value:1}]}}]}},
+ {id:'second',voice:'n',narration:'验证拼接与字幕。',speechTranscript:'验证拼接与字幕。',speechFile:'fixture.wav',screen:{headline:'30 fps',objects:[{id:'card',type:'card',text:'Incremental render',value:'Verified'}]},visual:{background:'paper',template:'layers',camera:{fromScale:1,toScale:1.03}}},
 ]});
 const recoverOnly=process.argv.includes('--recover-only');
 const observations=recoverOnly?readJson(path.join(directory,'result.json')).observations:[];

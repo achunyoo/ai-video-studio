@@ -9,13 +9,10 @@
     "render:scene": "node studio/cli.mjs render-scene",
     "assemble": "node studio/cli.mjs assemble",
     "tts:check": "node studio/audio/tts.mjs --check",
-    "skills:list": "node scripts/audit-skills.mjs",
     "typecheck": "tsc --noEmit",
     "test:studio": "node --test studio/core/*.test.mjs studio/audio/*.test.mjs"
   },
   "dependencies": {
-    "@dicebear/collection": "^9.4.3",
-    "@dicebear/core": "^9.4.3",
     "@react-three/fiber": "8.18.0",
     "@remotion/bundler": "^4.0.549",
     "@remotion/cli": "4.0.549",

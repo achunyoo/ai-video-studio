@@ -42,9 +42,9 @@ approve-mvp 绑定项目、剧本、实际 TTS 配置、导入音频内容、样
 
 ## 扩展与实际边界
 
-已有通用 text/card/shape/icon/person/bars/arrow 对象，七类内容对象与五种轨道可组合。模板目前主要提供布局默认值，不代表每个名字都有独立的高级渲染器。跨场叠化、视频素材剪辑适配、GLTF 骨骼人物、强制逐字对齐尚未接入通用 JSON；需要作为新能力集中实现并测试。
+已有通用 text/card/shape/icon/person/bars/arrow 对象，七类内容对象与五种轨道可组合。`layers` 是当前标准模板；`comparison` 仅保留旧项目的顺序聚焦兼容行为。跨场叠化、视频素材剪辑适配、GLTF 骨骼人物、强制逐字对齐尚未接入通用 JSON；需要作为新能力集中实现并测试。
 
-Three.js 程序 3D 已在 CapabilityLab 独立合成验证，不代表导演 JSON 可以直接写任意 3D。扩展先制作代表性 1–2 秒样段，再决定渲染并发、模型复杂度与输出分辨率。详见 capabilities-research.md。
+Three.js 程序 3D 已在 CapabilityLab 独立合成验证，不代表导演 JSON 可以直接写任意 3D。扩展先制作代表性 1–2 秒样段，再决定渲染并发、模型复杂度与输出分辨率。历史验证记录见 `history/capabilities-research.md`。
 
 ## 按场景增量渲染
 

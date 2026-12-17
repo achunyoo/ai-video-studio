@@ -7,7 +7,7 @@ import {withLock} from './core/io.mjs';
 import {prepare} from './audio/prepare.mjs';
 import {writeScriptReview,approveScript,requireScriptApproval,approveMvp,requireMvpApproval} from './core/review.mjs';
 import {requireWorkspace,workspaceProject,claimProject,exportProject} from './core/workspace.mjs';
-import {withRenderer,renderProject,renderScenes,assembleScenes,showcase,benchmarkStill} from './render.mjs';
+import {withRenderer,renderProject,renderScenes,assembleScenes,showcase} from './render.mjs';
 
 const args=process.argv.slice(2),cmd=args[0]||'help';
 const arg=k=>{const direct=args.find(a=>a.startsWith(k+'='));if(direct)return direct.slice(k.length+1);const i=args.indexOf(k);return i<0?undefined:args[i+1];};
@@ -15,10 +15,10 @@ const projectFile=arg('--project')||'projects/studio-starter/project.json';
 const help=()=>console.log(`node studio/cli.mjs
   doctor | init --id ID [--workspace-project DIR | --isolated]
   validate | review-script | approve-script | mvp | approve-mvp
-  prepare | music | render | build | export [--project FILE]
+  prepare | music | build | export [--project FILE]
   render-scene [--scenes=id1,id2] [--granularity scene|beat] [--beats=0,3] [--force]
   assemble [--project FILE]
-  catalog | gallery | capabilities | benchmark | benchmark-still
+  catalog | gallery | capabilities | benchmark
   Rendering: --concurrency N (or STUDIO_CONCURRENCY; default CPU count, capped at 16)
   Beat indexes are global and zero-based. Assemble requires complete coverage.
   Production binds an established workspace project. --isolated is for fixtures/demos.`);
@@ -55,14 +55,13 @@ async function main(){
  }
  const ctx=loadProject(projectFile);
  if(cmd==='validate'){console.log('Valid '+ctx.data.id+' '+ctx.data.scenes.length+' scenes · '+ctx.data.video.fps+'fps · '+ctx.data.music.bpm+'BPM · sha256 '+ctx.projectHash);return;}
- if(!['review-script','approve-script','approve-mvp','mvp','prepare','music','build','render','render-scene','assemble','export','benchmark','benchmark-still'].includes(cmd)){help();throw new Error('Unknown command '+cmd);}
- if(!['benchmark','benchmark-still'].includes(cmd))requireWorkspace(ctx,{isolated:args.includes('--isolated')});
+ if(!['review-script','approve-script','approve-mvp','mvp','prepare','music','build','render-scene','assemble','export','benchmark'].includes(cmd)){help();throw new Error('Unknown command '+cmd);}
+ if(cmd!=='benchmark')requireWorkspace(ctx,{isolated:args.includes('--isolated')});
  await withProjectRun(ctx,async()=>{
   if(cmd==='review-script'){console.log('Review '+writeScriptReview(ctx));return;}
   if(cmd==='approve-script'){console.log('Recorded explicit script/voice approval '+approveScript(ctx).digest);return;}
   if(cmd==='approve-mvp'){console.log('Recorded explicit MVP approval '+approveMvp(ctx).videoHash);return;}
   if(cmd==='export'){requireMvpApproval(ctx);exportProject(ctx);return;}
-  if(cmd==='benchmark-still'){console.log(JSON.stringify(await render(r=>benchmarkStill(r,ctx.outputDir)),null,2));return;}
   if(cmd==='benchmark'){
    const records=[];
    for(const n of [4,8,16]) {
@@ -75,7 +74,7 @@ async function main(){
   if(cmd==='mvp'){requireScriptApproval(ctx);await prepare(ctx,{mvp:true});await render(r=>renderProject(ctx,r,{mvp:true}));return;}
   if(cmd==='prepare'||cmd==='music'){requireScriptApproval(ctx);await prepare(ctx,{musicOnly:cmd==='music'});return;}
   requireMvpApproval(ctx);await prepare(ctx);
-  if(cmd==='build'||cmd==='render'){await render(r=>renderProject(ctx,r));if(ctx.data.workspaceProject)exportProject(ctx);return;}
+  if(cmd==='build'){await render(r=>renderProject(ctx,r));if(ctx.data.workspaceProject)exportProject(ctx);return;}
   if(cmd==='render-scene'){
    const scenes=arg('--scenes'),beatsArg=arg('--beats');
    const ids=scenes===undefined?[]:scenes.split(',').map(s=>s.trim());

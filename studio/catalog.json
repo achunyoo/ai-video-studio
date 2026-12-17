@@ -2,13 +2,7 @@
   "schemaVersion": 1,
   "templates": [
     "layers",
-    "title",
-    "explainer",
-    "comparison",
-    "chart",
-    "product",
-    "dialogue",
-    "closing"
+    "comparison"
   ],
   "backgrounds": [
     "paper",

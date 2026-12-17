@@ -35,6 +35,6 @@ python -X utf8 studio/audio/music/engine.py --plan studio/audio/music/plan.examp
 python -X utf8 studio/audio/music/test_engine.py
 ```
 
-测试会实际为四种预设各合成2秒到 `studio/audio/music/samples/<preset>/`，检查采样数、双声道、非静音、峰值和重复确定性，并测试坏计划拒绝。
+测试会在系统临时目录中为四种预设各合成 2 秒，检查采样数、双声道、非静音、峰值和重复确定性，并测试坏计划拒绝；测试产物不会写入仓库。
 
 当前音质是本机 GM DLS 采样的室内乐草稿：支持基础循环、包络和短房间响应，尚未解释完整 DLS articulation 路由，也没有多层力度采样、真实演奏法转换、演奏员呼吸或交响级混响。它适合角色科普背景音乐，不能宣称等同现场交响乐或通用大模型作曲。改善音质可更换合法本地 DLS 音色库或新增独立合成器适配器，保持 plan 和 manifest 契约。原先已认可的影片及旧 `scripts/classical-score.py` 不受改动。

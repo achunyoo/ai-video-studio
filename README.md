@@ -1,2 +1,3 @@
 # ai-video-studio
-视频生成相关代码
+
+中文使用说明见 [README.zh-CN.md](README.zh-CN.md)。

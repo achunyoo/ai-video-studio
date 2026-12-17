@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {buildTimeline,srt} from './timeline.mjs';
 import {beatFrame,quantizeFrame} from './motion.mjs';
 
-const project=(overrides={})=>({video:{fps:30},music:{bpm:112,meter:4},scenes:[{id:'one',narration:'第一句。第二句。',voice:'n',visual:{template:'dialogue'},pauseAfterSeconds:.2},{id:'two',narration:'第三句。',voice:'n',visual:{template:'closing'}}],...overrides});
+const project=(overrides={})=>({video:{fps:30},music:{bpm:112,meter:4},scenes:[{id:'one',narration:'第一句。第二句。',voice:'n',visual:{template:'layers'},pauseAfterSeconds:.2},{id:'two',narration:'第三句。',voice:'n',visual:{template:'layers'}}],...overrides});
 
 test('tempo grid derives frames without cumulative rounding drift',()=>{
  const fps=30,bpm=113;for(let beat=0;beat<80;beat++){const f=beatFrame(beat,fps,bpm);assert.equal(quantizeFrame(f,{fps,bpm}),f);}

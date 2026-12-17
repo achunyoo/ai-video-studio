@@ -6,6 +6,4 @@ __pycache__/
 .env
 .env.*
 !.env.example
-public/studio/*/mvp/
-public/studio/*/final/
-public/studio/*/owner.json
+public/studio/

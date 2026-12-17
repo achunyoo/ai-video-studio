@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {bundle} from '@remotion/bundler';
-import {selectComposition,renderMedia,renderStill,openBrowser,makeCancelSignal} from '@remotion/renderer';
+import {selectComposition,renderMedia,openBrowser,makeCancelSignal} from '@remotion/renderer';
 import {root,hash,fileHash,recipeHash,renderHash,writeJson,readJson,loadProject} from './core/project.mjs';
 import {browser,concurrency,renderEnvironment} from './core/settings.mjs';
 import {runAsync,ffmpeg,taskSignal} from './core/runtime.mjs';
@@ -132,12 +132,4 @@ export async function showcase(renderer,id,destination,{frames}={}) {
   if(frames)composition.durationInFrames=frames;
   await renderer.media({composition,outputLocation:destination});
   return verifyMedia(destination,{width:composition.width,height:composition.height,fps:composition.fps,frames:composition.durationInFrames});
-}
-export async function benchmarkStill(renderer,directory){
- const context=await renderer.get(),base=await selectComposition({...context,id:'CapabilityBench3D'}),records=[];
- for(const [width,height]of [[1080,1920],[1920,1080],[3840,2160]]){
-  const start=Date.now();await renderStill({...context,composition:{...base,width,height},output:path.join(directory,'benchmark-'+width+'x'+height+'.png'),frame:30});
-  records.push({width,height,frame:30,milliseconds:Date.now()-start});
- }
- return records;
 }
