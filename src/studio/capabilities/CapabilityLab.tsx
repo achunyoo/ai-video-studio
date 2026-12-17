@@ -1,3 +1,5 @@
+// 能力实验室（capabilities 命令用）：集中演示 Three.js 程序化 3D 与运动能力，独立于业务项目 JSON。
+// 导出 CapabilityLab（长演示）与 CapabilityBench3D（短基准片）；这里验证过的能力不等于导演 JSON 已支持任意 3D。
 import React, {useLayoutEffect, useMemo} from 'react';
 import {AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
 import {ThreeCanvas} from '@remotion/three';

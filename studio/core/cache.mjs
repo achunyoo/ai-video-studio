@@ -1,3 +1,7 @@
+// 阶段缓存原语：ensureStage 用「输入 hash + 产物文件 hash」判断一个中间阶段能否复用。
+// 命中条件：记录里的 inputHash 相同，且 files 列出的每个产物仍存在且哈希一致；否则在临时目录重算。
+// 产物先写 .work/<name>-uuid 临时目录，成功后逐个 rename 发布，再原子落记录，避免半成品被复用。
+// mapLimit 是有界并发执行器（1–32），用于 TTS/渲染等任务池；validFiles 单独校验一组文件哈希。
 import fs from 'node:fs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';

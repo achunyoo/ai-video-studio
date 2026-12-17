@@ -1,3 +1,7 @@
+// 人工关口的实现：生成审稿确认单，并校验 approve-script / approve-mvp 是否仍然有效。
+// 批准记录是「防误操作」而非鉴权：approve-script 绑定内容摘要，approve-mvp 再绑定 TTS 配置、
+// 导入音频、时间表/混音、配方与视频摘要。任一被绑定项变化即需重新审稿/重做 MVP，
+// 不能靠一份旧批准跳过关口；测试夹具的模拟批准与真实项目严格隔离。
 import fs from 'node:fs';
 import path from 'node:path';
 import {hash,writeJson,readJson,recipeHash,renderHash,fileHash} from './project.mjs';

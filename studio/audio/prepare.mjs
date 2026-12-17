@@ -1,3 +1,8 @@
+// 音频准备阶段：在渲染前把口播变成「实测时间线 + 混音 + 配乐 + 字幕」。
+// prepare 是主入口，先确认审批（mvpSource），再按 ensureStage 逐阶段产出：音乐预检/score、
+// TTS 或导入音频的 voice、mix，最后 buildTimeline 生成 timing 与 srt；各阶段哈希命中则跳过。
+// mvp/final 分目录（stageContext + public/studio/<id>/<stage>/），不互相覆盖；mvp 默认干声。
+// 时间以实测音频为准，不按字数估算；口播一改，依赖的时间线与画面段全部失效需重测。
 import fs from 'node:fs';
 import path from 'node:path';
 import {hash,fileHash,writeJson,readJson,root,recipeHash} from '../core/project.mjs';

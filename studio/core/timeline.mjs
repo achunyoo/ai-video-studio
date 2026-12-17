@@ -1,3 +1,6 @@
+// 时间线构建：用 TTS 实测音频时长（而非字数）排每场的起止帧，并生成句级字幕 cue。
+// 每场 = 语音帧 + pauseAfterSeconds，边界按 BPM 栅格 quantizeFrame 对齐；字幕按标点分句、
+// 按字数比例在语音区间内分配 startFrame/endFrame。字幕是估算分句，不是逐字对齐。
 import {quantizeFrame} from './motion.mjs';
 export function buildTimeline(project,speech){
  const {fps}=project.video;const bpm=project.music.bpm;const grid={fps,bpm,direction:'ceil'};

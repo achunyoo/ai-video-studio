@@ -1,3 +1,6 @@
+// Composition 注册表：StudioFilm 是正式出片入口（1080×1920/30fps，实际帧数由项目数据决定）；
+// StudioGallery/CapabilityLab/CapabilityBench3D 是 catalog/gallery/capabilities/benchmark 用的展示与基准。
+// 这里的 durationInFrames 是默认值，渲染时由 CLI 传入的项目时间线覆盖。
 import React from 'react';
 import {Composition} from 'remotion';
 import {StudioFilm} from './studio/StudioFilm';

@@ -1,3 +1,7 @@
+// 主画面组件：把 timeline + direction 生成的 FilmProps 渲染成逐帧画面，是 StudioFilm Composition 的本体。
+// 每个场景按 startFrame/duration 切成 Sequence；scenario 的 visual.layers 通过 contentRef 引用 screen.objects，
+// 不复制内容数据；在 1080 宽设计坐标里布局后整体缩放到目标画幅，相机/转场/节拍强调都在这里实现。
+// 本文件只负责表现，不含任何题材口播——文案全部来自项目 JSON。
 import React from 'react';
 import {AbsoluteFill,Audio,Sequence,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
 import {CaptionCue,SubtitleLayer} from './ui/captions';

@@ -1,3 +1,7 @@
+// 工作区交付层：把生产项目绑定到含四阶段目录的工作区，并在 build/export 后版本化回流成品。
+// claimProject 用 owner.json 防止同 id 被不同项目文件串写；exportProject 校验成片/字幕/封面哈希后，
+// 写入 04_成片/<version>、01_思路口播 与 02_素材，且已有交付被用户改动时拒绝覆盖。
+// 引擎夹具（--isolated / studio-starter）不要求工作区绑定。
 import fs from 'node:fs';
 import path from 'node:path';
 import {root,readJson,writeJson,fileHash,hash} from './project.mjs';

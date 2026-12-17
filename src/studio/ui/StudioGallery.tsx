@@ -1,3 +1,4 @@
+// 组件库展示片（gallery 命令用）：陈列 card/person/bars/icon 等可复用对象，属于能力预览，非业务成片。
 import React from 'react';
 import {AbsoluteFill,useCurrentFrame,useVideoConfig} from 'remotion';
 import {StudioObject} from '../objects';

@@ -1,3 +1,7 @@
+// 项目基础层：定义仓库根、统一 hash/readJson/writeJson 工具，并加载校验 project.json。
+// resolveModules 把 content.json + direction.json 合并进项目，且禁止导演字段越权改口播/屏幕内容。
+// 三套 hash 用途不同：fileHash 校验单文件，recipeHash 对配方源码（src+渲染核心或 studio/audio）取指纹，
+// renderHash 只对影响画面的字段取指纹；缓存键与审批绑定都建立在这些 hash 之上。
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';

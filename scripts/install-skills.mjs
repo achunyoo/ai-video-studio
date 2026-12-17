@@ -1,3 +1,6 @@
+// 技能安装器（npm run skills:install）：把仓库内 skills/vector-video-studio 整目录（含 references）
+// 复制到 ~/.codex/skills/vector-video-studio。只安装本仓库自有技能，不拉取第三方仓库/图片生成技能；
+// 变更后可用 skills:list 核对安装副本与源逐文件一致。
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

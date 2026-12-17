@@ -1,3 +1,6 @@
+// 进程与外部工具层：定位项目自带 FFmpeg/FFprobe/Python，封装同步与异步子进程调用。
+// run/runAsync 统一了 cwd、编码、错误抛出与 output 日志；taskSignal 是全局中断信号，
+// 供渲染/TTS 在收到中断时协作退出。默认 FFmpeg 来自 node_modules 内 compositor，不依赖全局 PATH。
 import fs from 'node:fs';
 import path from 'node:path';
 import {spawnSync,spawn} from 'node:child_process';

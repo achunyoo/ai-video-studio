@@ -1,3 +1,5 @@
+// 媒体验收：用 ffprobe 解码核对成片的编码(H.264/yuv420p)、尺寸、帧率、帧数、时长与音轨布局。
+// 在容差范围内比对实际值与期望值，不一致即抛错——渲染与 assemble 的「出片校验」都调用它。
 import {run,ffprobe} from './runtime.mjs';
 
 export function verifyMedia(file,{width,height,fps,frames,audio=false,seconds=frames/fps}) {

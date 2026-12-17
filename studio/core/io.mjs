@@ -1,3 +1,5 @@
+// 文件写入基础设施：temporaryFile 生成带 PID/UUID 的临时名；atomicWrite 先写临时文件再 rename，
+// 保证配置/清单落盘要么完整、要么不出现半成品。withLock 提供同项目级的互斥锁，防并发串写。
 import fs from 'node:fs';
 import path from 'node:path';
 import {randomUUID} from 'node:crypto';

@@ -1,6 +1,6 @@
 # 面向 AI 对话的视频链路
 
-协调 Agent 使用 agents/studio/PROTOCOL.md。人先选择表达，内容 Agent 负责口播和屏幕信息，导演 Agent 负责构图与运动。默认先验证开头 15 秒，再扩展；不绑定人物、行业、故事或古典音乐风格。
+协调 Agent 先读工作区规则 `代码/ai-video-rules/SKILL.md`（视频制作硬约束）和本仓库技能 `skills/vector-video-studio/SKILL.md`（制作流程）；旧 `agents/studio/*.md` 仅供参考，不是当前生效入口。人先选择表达，内容 Agent 负责口播和屏幕信息，导演 Agent 负责构图与运动。默认先验证开头 15 秒，再扩展；不绑定人物、行业、故事或古典音乐风格。
 
 ```mermaid
 flowchart LR
@@ -20,11 +20,22 @@ flowchart LR
 | project.json | 画幅、帧率、MVP 预算、音乐、两个模块入口 |
 | content.json | 简报、口播、配音、屏幕标题、对象内容及图表数据 |
 | direction.json | 通过 sceneId/contentRef 引用内容；背景、布局、分层、关键帧、相机、转场 |
-| studio/core | 模块合并、结构校验、审稿确认摘要、时间线、节拍 |
-| studio/audio | 百炼 TTS（`tts.mjs`，qwen-audio-3.1-tts-next）缓存、音频导入、配乐引擎、混音 |
-| src/studio/objects.tsx | 可复用对象注册表；新增组件只在共享位置实现 |
-| src/studio/StudioFilm.tsx | 根据项目数据渲染；不包含题材口播 |
-| studio/cli.mjs | 阶段编排、渲染与媒体规格检查 |
+| studio/cli.mjs | 统一命令入口与阶段编排；参数解析、项目绑定、日志与锁 |
+| studio/render.mjs | Remotion 渲染编排：整片/场景/beat、缓存判定、拼接与规格校验 |
+| studio/core/project.mjs | 项目加载校验、hash 体系、outputDir/assetDir 定位 |
+| studio/core/review.mjs | 审稿单与 approve-script/approve-mvp 绑定校验 |
+| studio/core/timeline.mjs | 按实测音频排场景时间线与句级字幕 |
+| studio/core/segments.mjs | scene/beat 区间切分与单段缓存键（失效判断） |
+| studio/core/cache.mjs | ensureStage 阶段缓存与 mapLimit 并发池 |
+| studio/core/workspace.mjs | 工作区绑定、版本化交付与回流 |
+| studio/core/media.mjs、io.mjs、runtime.mjs、settings.mjs、quality.mjs | 媒体验收、原子写/锁、子进程与 FFmpeg、并发/浏览器、结构诊断 |
+| studio/audio/tts.mjs | 百炼 Qwen TTS（qwen-audio-3.1-tts-next）调用与哈希缓存 |
+| studio/audio/prepare.mjs | 音频准备：合成/导入、实测时长、配乐、混音的分阶段编排 |
+| studio/audio/music/ | 确定性采样编曲引擎（Python）：plan → score.wav → manifest |
+| src/Root.tsx | Remotion Composition 注册（StudioFilm/Gallery/CapabilityLab） |
+| src/studio/StudioFilm.tsx | 按项目 JSON 渲染画面：模板、图层、相机、转场；不含题材口播 |
+| src/studio/objects.tsx | 可复用对象注册表（text/card/person/bars…）；新增组件只在共享位置实现 |
+| src/studio/ui/、motion.ts | 字幕层、设计 token、轨道采样与关键帧插值 |
 
 两个模块分别拥有内容与表现字段；编译器拒绝导演越权或引用不存在的内容对象。现有 JSON 不自动选择 AI 模型或调用 API；Agent 根据提示协议对话、编辑文件并调用统一命令。
 

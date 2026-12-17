@@ -1,3 +1,8 @@
+// 增量渲染的区间规划与失效判断：把 timeline 的场景切成 scene 或全局零基 beat 区间。
+// segmentPlan 产出每段 {key, startFrame, endFrame, hash}，由 render.mjs 决定哪些段要重渲。
+// intervalHash 是单段缓存键：纳入画面轨道（按 seconds/beats 换算到该区间）、字幕相交部分、
+// BPM 相位与配方 hash；局部关键帧只影响依赖区间，全场相机/对象数据变化会保守失效整场。
+// 约定：beat 编号全局零基，区间与场景边界取交集，字幕按相交纳入。
 import {hash} from './project.mjs';
 import {beatRanges} from './motion.mjs';
 

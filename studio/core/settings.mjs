@@ -1,3 +1,6 @@
+// 运行环境设置：解析浏览器路径与渲染并发（--concurrency / STUDIO_CONCURRENCY，默认按 CPU 封顶 16）。
+// renderEnvironment 采集浏览器可执行文件、字体、Remotion 版本等指纹，作为缓存键的一部分——
+// 环境变化会使渲染缓存失效，避免复用在其他机器上生成的画面。
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';

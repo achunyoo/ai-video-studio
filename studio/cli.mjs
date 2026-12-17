@@ -1,3 +1,8 @@
+// 统一命令行入口：所有阶段从仓库根用 `node studio/cli.mjs <命令>` 调用，无 safe-run 包装。
+// 命令分三类：项目/校验（doctor/init/validate）、人工关口（review-script/approve-script/mvp/approve-mvp）、
+// 制作与导出（prepare/music/build/render-scene/assemble/export）、查看与基准（catalog/gallery/capabilities/benchmark）。
+// 默认 --project 指向 projects/studio-starter/project.json；生产必须绑定 workspaceProject，--isolated 仅供夹具/演示。
+// 每个项目独占 output/studio/<id>/ 作为阶段状态与日志目录，用 withLock 防并发串写。
 import fs from 'node:fs';
 import path from 'node:path';
 import {root,loadProject,writeJson,readJson,hash} from './core/project.mjs';

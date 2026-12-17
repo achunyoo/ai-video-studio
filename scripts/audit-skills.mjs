@@ -1,3 +1,5 @@
+// 只读技能审计（npm run skills:list）：列出 vendored/仓库源/Codex 已安装三处的实际文件与 SHA256，
+// 并逐文件比对仓库源与已安装副本；不一致时以退出码 1 报错。不修改任何文件，目录缺失按 (not present) 处理。
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

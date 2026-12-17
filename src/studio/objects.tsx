@@ -1,3 +1,6 @@
+// 可复用对象注册表：每个 entry 把 ObjectData（type/text/values/action…）渲染成 SVG/React 图形。
+// objectRegistry 注册了 text/card/shape/icon/person/bars/arrow，未注册的 type 会直接报错——
+// 新增对象类型只在此扩展并同步 studio/catalog.json；person 的 walk/point/react 动作是 SVG 程序化动画。
 import React from 'react';
 import {interpolate} from 'remotion';
 export type ObjectData={id?:string;type:string;text?:string;value?:string;color?:string;fill?:string;values?:number[];labels?:string[];symbol?:string;fontSize?:number;align?:'left'|'center'|'right';action?:'idle'|'walk'|'point'|'react';targetRef?:string;pointDirection?:'left'|'right';durationSeconds?:number;};

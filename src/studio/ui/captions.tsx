@@ -1,3 +1,5 @@
+// 字幕叠层：按当前帧找出命中的 CaptionCue 显示在画面底部安全区，按 cue 长度做首尾淡化，
+// 所有尺寸按 width/1080 缩放以适配不同画幅。cue 来自 timeline 的句级估时，不是逐字时间戳。
 import React from 'react';
 import {AbsoluteFill,useCurrentFrame,useVideoConfig} from 'remotion';
 import {palette,typeScale} from './tokens';

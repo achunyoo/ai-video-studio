@@ -1,3 +1,8 @@
+// 渲染编排层：把项目 JSON 交给 Remotion 出画面，并负责缓存与按场景/beat 的增量重渲。
+// withRenderer 管理浏览器与并发；renderProject 出整片；renderScenes 按 scene 或全局零基 beat 切段；
+// assembleScenes 校验每段哈希后拼回整片；showcase 生成 gallery/capabilities 展示片。
+// 关键不变量：每段以配方+音频+环境的 hash 隔离目录，命中缓存就不打包、不启动浏览器；
+// 只有覆盖完整（无缺段/重复）才允许 assemble，配乐/字幕/时长变化会使画面段失效。
 import fs from 'node:fs';
 import path from 'node:path';
 import {bundle} from '@remotion/bundler';

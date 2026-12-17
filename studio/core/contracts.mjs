@@ -1,3 +1,6 @@
+// 内容与表现的合并契约：resolveModules 校验 content.json / direction.json 的 schema 与 sceneId 对齐，
+// 并把导演的 visual 合并进对应内容场景。强制 direction 只能带 sceneId + visual 两个字段，
+// 从结构层阻止导演 Agent 越权修改口播、音色或屏幕数据。
 import fs from 'node:fs';
 import path from 'node:path';
 export function resolveModules(p,dir){

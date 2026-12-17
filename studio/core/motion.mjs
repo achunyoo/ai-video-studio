@@ -1,3 +1,5 @@
+// 节拍与帧的换算原语：beatFrame 把全局零基拍号换成帧号；quantizeFrame 把任意帧
+// 吸附到 BPM 栅格的 ceil/floor/nearest 边界。时间线对齐与画面 beat 相位都基于这里。
 export function beatFrame(index,fps=30,bpm=120){
  if(!Number.isFinite(fps)||!Number.isFinite(bpm)||fps<=0||bpm<=0)throw new Error('fps and bpm must be positive');
  return Math.round(index*fps*60/bpm);
