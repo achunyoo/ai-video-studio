@@ -5,6 +5,7 @@
   "scripts": {
     "studio": "remotion studio src/index.ts",
     "skills:install": "node scripts/install-skills.mjs",
+    "skills:list": "node scripts/audit-skills.mjs",
     "studio:cli": "node studio/cli.mjs",
     "render:scene": "node studio/cli.mjs render-scene",
     "assemble": "node studio/cli.mjs assemble",
